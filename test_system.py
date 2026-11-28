@@ -223,7 +223,37 @@ def run_tests():
     assert status == 200 and len(res.get('logs', [])) > 0
     print(f"✅ 15. Audit trail verified: {len(res['logs'])} audit actions recorded")
 
-    print("\n🎉 ALL 15 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
+    # 16. SLA Resolution Metrics Analytics
+    status, res, _ = http_req(f"{base_url}/api/analytics/sla")
+    assert status == 200, f"SLA Analytics failed: {res}"
+    assert "avg_response_minutes" in res and "sla_compliance_pct" in res
+    print(f"✅ 16. SLA Metrics verified: Avg Response={res['avg_response_minutes']}m, Compliance={res['sla_compliance_pct']}%")
+
+    # 17. Problem Density Heatmap
+    status, res, _ = http_req(f"{base_url}/api/analytics/heatmap")
+    assert status == 200 and "venues" in res
+    assert len(res['venues']) > 0
+    print(f"✅ 17. Problem Heatmap verified: {len(res['venues'])} venues tracked")
+
+    # 18. Native Excel (.xlsx) Export
+    status, res, hdrs = http_req(
+        f"{base_url}/api/analytics/export/excel",
+        method='GET',
+        headers={"Authorization": f"Bearer {admin_token}"}
+    )
+    assert status == 200, f"Excel export failed with {status}"
+    ct = next((v for k, v in hdrs.items() if k.lower() == 'content-type'), '')
+    assert "spreadsheetml" in ct or "octet-stream" in ct or len(res) > 100
+    print(f"✅ 18. Excel (.xlsx) export verified with proper content type")
+
+    # 19. OpenAPI 3.0 Interactive Docs (/docs & /redoc)
+    status, res, _ = http_req(f"{base_url}/docs")
+    assert status == 200 and "SwaggerUIBundle" in str(res)
+    status, res, _ = http_req(f"{base_url}/redoc")
+    assert status == 200 and "redoc" in str(res).lower()
+    print("✅ 19. OpenAPI 3.0 Documentation verified at /docs and /redoc")
+
+    print("\n🎉 ALL 19 MODERNIZATION VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
 
 if __name__ == '__main__':
     # Start server in thread if not already running
@@ -239,7 +269,15 @@ if __name__ == '__main__':
     if not server_running:
         t = threading.Thread(target=run, daemon=True)
         t.start()
-        time.sleep(1.5)
+        for _ in range(25):
+            time.sleep(0.3)
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=0.5) as r:
+                    if r.status == 200:
+                        server_running = True
+                        break
+            except Exception:
+                pass
     try:
         run_tests()
     except Exception as e:

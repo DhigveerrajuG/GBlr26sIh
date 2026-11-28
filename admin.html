@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
   <div class="app-shell wide">
@@ -29,11 +30,14 @@
       </div>
       <div class="header-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="userBadge" style="display:none;font-size:0.82rem;font-weight:600;color:var(--text-main);padding:6px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);border:1px solid var(--border-color);"></span>
-        <button class="btn btn-outline btn-sm superadmin-only" id="btnManageRoster" style="display:none;" title="Team Roster">Roster</button>
-        <button class="btn btn-outline btn-sm superadmin-only" id="btnExportCsv" style="display:none;" title="Export CSV">Export CSV</button>
-        <button class="btn btn-outline btn-sm" id="btnToggleSound" title="Toggle sound alerts">Alerts: On</button>
-        <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none;">Log Out</button>
-        <a href="index.html" class="btn btn-outline btn-sm" id="portalBtn">Portal</a>
+        <button class="btn btn-outline btn-sm superadmin-only" id="btnManageRoster" style="display:none;" title="Team Roster"><i data-lucide="users" style="width:14px;height:14px;margin-right:4px;"></i>Roster</button>
+        <button class="btn btn-outline btn-sm superadmin-only" id="btnExportCsv" style="display:none;" title="Export CSV"><i data-lucide="file-text" style="width:14px;height:14px;margin-right:4px;"></i>CSV</button>
+        <button class="btn btn-outline btn-sm superadmin-only" id="btnExportExcel" style="display:none;" title="Export Excel (.xlsx)"><i data-lucide="file-spreadsheet" style="width:14px;height:14px;margin-right:4px;"></i>Excel</button>
+        <button class="btn btn-outline btn-sm" id="btnTogglePush" title="Floor Push Notifications"><i data-lucide="bell" style="width:14px;height:14px;margin-right:4px;"></i>Push: Off</button>
+        <button class="btn btn-outline btn-sm" id="btnToggleSound" title="Toggle audio chimes"><i data-lucide="volume-2" style="width:14px;height:14px;margin-right:4px;"></i>Alerts: On</button>
+        <a href="/docs" target="_blank" class="btn btn-outline btn-sm" id="apiDocsBtn" title="FastAPI Interactive OpenAPI Docs"><i data-lucide="code" style="width:14px;height:14px;margin-right:4px;"></i>Docs</a>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none;"><i data-lucide="log-out" style="width:14px;height:14px;margin-right:4px;"></i>Log Out</button>
+        <a href="index.html" class="btn btn-outline btn-sm" id="portalBtn"><i data-lucide="external-link" style="width:14px;height:14px;margin-right:4px;"></i>Portal</a>
       </div>
     </header>
 
@@ -55,6 +59,49 @@
 
     <!-- Dashboard -->
     <section id="dashboardSection" style="display:none;">
+
+      <!-- Real-time SLA & Operational Analytics Bar -->
+      <div class="sla-metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+        <div class="card" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-left: 4px solid var(--primary-green);">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--primary-green-light); display: flex; align-items: center; justify-content: center; color: var(--primary-green);">
+            <i data-lucide="zap" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Avg First Response</div>
+            <div id="slaAvgResponse" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); font-family: var(--font-mono);">&lt; 3m</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-left: 4px solid #3B82F6;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: #DBEAFE; display: flex; align-items: center; justify-content: center; color: #2563EB;">
+            <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Avg Resolution</div>
+            <div id="slaAvgResolution" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); font-family: var(--font-mono);">&lt; 15m</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-left: 4px solid #10B981;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: #D1FAE5; display: flex; align-items: center; justify-content: center; color: #059669;">
+            <i data-lucide="shield-check" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">SLA Compliance</div>
+            <div id="slaCompliance" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); font-family: var(--font-mono);">100%</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-left: 4px solid #F59E0B;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; color: #D97706;">
+            <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Active Floor Load</div>
+            <div id="slaActiveLoad" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); font-family: var(--font-mono);">0 Open</div>
+          </div>
+        </div>
+      </div>
 
       <!-- Compact Unified Filter & Status Bar -->
       <div class="command-bar">

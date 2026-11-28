@@ -71,7 +71,9 @@ class SIHApiClient {
           this.setAuthSession(null, null);
           window.dispatchEvent(new CustomEvent('sih:unauthorized'));
         }
-        const message = data && data.error ? data.error : `HTTP ${response.status}: ${response.statusText}`;
+        const message = (data && (data.error || data.detail || (data.ticket && data.message)))
+          ? (typeof (data.error || data.detail) === 'string' ? (data.error || data.detail) : JSON.stringify(data.detail))
+          : `HTTP ${response.status}: ${response.statusText}`;
         const err = new Error(message);
         err.status = response.status;
         err.details = data;
@@ -83,6 +85,33 @@ class SIHApiClient {
       console.error(`[API Error] ${options.method || 'GET'} ${endpoint}:`, err);
       throw err;
     }
+  }
+
+  // --- Analytics & Export Suite ---
+  async getSLAMetrics() {
+    return this.request('/api/analytics/sla');
+  }
+
+  async getHeatmap() {
+    return this.request('/api/analytics/heatmap');
+  }
+
+  async exportExcel() {
+    const token = this.getAuthToken();
+    const headers = {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const url = (window.SIH_CONFIG.API_BASE || '') + '/api/analytics/export/excel';
+    const response = await fetch(url, { headers });
+    if (!response.ok) throw new Error('Excel export failed');
+    const blob = await response.blob();
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = 'sih_support_desk_tickets.xlsx';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(downloadUrl);
   }
 
   // --- Participant Endpoints ---

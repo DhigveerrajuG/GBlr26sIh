@@ -1,12 +1,16 @@
 /**
- * audio.js - Web Audio API Synthesis Engine for SIH Support Desk
+ * audio.js - Web Audio API Synthesis Engine & Push Notification Controller
  * Zero audio assets needed; generates clean synthesized alerts on devices.
+ * Features:
+ * - Synthesized multi-tone chimes for new tickets, claim successes, and severe cluster outages
+ * - Web Notifications API integration with vibration pattern for mobile floor volunteers
  */
 
-class AudioEngine {
+class NotificationEngine {
   constructor() {
     this.ctx = null;
     this.enabled = localStorage.getItem(window.SIH_CONFIG?.STORAGE_KEYS?.SOUND_ENABLED || 'sih_sound_enabled') !== 'false';
+    this.pushPermission = ("Notification" in window) ? Notification.permission : "denied";
     this.setupUnlockListeners();
   }
 
@@ -42,6 +46,41 @@ class AudioEngine {
       this.playAlert();
     }
     return this.enabled;
+  }
+
+  async requestPushPermission() {
+    if (!("Notification" in window)) {
+      return "unsupported";
+    }
+    if (Notification.permission !== "granted") {
+      const perm = await Notification.requestPermission();
+      this.pushPermission = perm;
+      return perm;
+    }
+    return "granted";
+  }
+
+  sendPushNotification(title, body, tag = "sih-alert", icon = "images/sih_logo_transparent.png") {
+    // Mobile haptic vibration if supported
+    if ("vibrate" in navigator) {
+      try {
+        navigator.vibrate([120, 60, 120]);
+      } catch (e) {}
+    }
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification(title, {
+          body,
+          tag,
+          icon,
+          badge: icon,
+          renotify: true
+        });
+      } catch (e) {
+        console.warn("[Push] Notification creation error:", e);
+      }
+    }
   }
 
   // Incoming ticket notification chime for volunteers (bright, pleasant 2-tone chime)
@@ -98,6 +137,7 @@ class AudioEngine {
     try {
       const now = this.ctx.currentTime;
       const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+
       notes.forEach((freq, idx) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -177,4 +217,5 @@ class AudioEngine {
   }
 }
 
-window.sound = new AudioEngine();
+window.sound = new NotificationEngine();
+window.notify = window.sound;

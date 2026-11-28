@@ -100,7 +100,9 @@ class AdminConsole {
 
     this.refreshTickets();
     this.refreshStats();
+    this.refreshSLAMetrics();
     this.connectLiveStream();
+    if (window.lucide) window.lucide.createIcons();
   }
 
   renderUserProfile(user) {
@@ -206,23 +208,49 @@ class AdminConsole {
 
   bindNotificationControls() {
     const btnSound = document.getElementById('btnToggleSound');
+    const btnPush = document.getElementById('btnTogglePush');
 
     // Update initial sound button state
     if (btnSound && window.sound) {
-      btnSound.textContent = window.sound.enabled ? 'Alerts: On' : 'Alerts: Muted';
+      btnSound.innerHTML = `<i data-lucide="volume-2" style="width:14px;height:14px;margin-right:4px;"></i>Alerts: ${window.sound.enabled ? 'On' : 'Muted'}`;
       btnSound.title = window.sound.enabled ? 'Sound alerts: Enabled' : 'Sound alerts: Muted';
 
       btnSound.addEventListener('click', async () => {
         const enabled = window.sound.toggleSound();
-        btnSound.textContent = enabled ? 'Alerts: On' : 'Alerts: Muted';
+        btnSound.innerHTML = `<i data-lucide="${enabled ? 'volume-2' : 'volume-x'}" style="width:14px;height:14px;margin-right:4px;"></i>Alerts: ${enabled ? 'On' : 'Muted'}`;
         btnSound.title = enabled ? 'Sound alerts: Enabled' : 'Sound alerts: Muted';
         window.ui.showToast(enabled ? 'Sound alerts active' : 'Sound alerts muted', 'info');
+        if (window.lucide) window.lucide.createIcons();
 
         // Request desktop notification permission gracefully if not yet decided
         if (enabled && 'Notification' in window && Notification.permission === 'default') {
           try {
             await Notification.requestPermission();
           } catch (e) {}
+        }
+      });
+    }
+
+    // Floor Push Notification Permission Toggle
+    if (btnPush && window.notify) {
+      const updatePushStatus = () => {
+        const isGranted = ("Notification" in window) && Notification.permission === 'granted';
+        btnPush.innerHTML = `<i data-lucide="bell" style="width:14px;height:14px;margin-right:4px;"></i>Push: ${isGranted ? 'On' : 'Off'}`;
+        btnPush.title = isGranted ? 'Push notifications active' : 'Push notifications disabled';
+        if (window.lucide) window.lucide.createIcons();
+      };
+      updatePushStatus();
+
+      btnPush.addEventListener('click', async () => {
+        const perm = await window.notify.requestPushPermission();
+        updatePushStatus();
+        if (perm === 'granted') {
+          window.ui.showToast('Floor push notifications active on this device', 'success');
+          window.notify.sendPushNotification('SIH Command Center', 'Push notifications enabled for incoming alerts');
+        } else if (perm === 'denied') {
+          window.ui.showToast('Push permission blocked in browser settings', 'warning');
+        } else if (perm === 'unsupported') {
+          window.ui.showToast('Browser does not support Web Push Notifications', 'info');
         }
       });
     }
@@ -245,8 +273,36 @@ class AdminConsole {
       document.getElementById('statPending').textContent = stats.pending || 0;
       document.getElementById('statOngoing').textContent = stats.ongoing || 0;
       document.getElementById('statSolved').textContent = stats.solved || 0;
+      this.refreshSLAMetrics();
     } catch (e) {
       // stats error catch
+    }
+  }
+
+  async refreshSLAMetrics() {
+    try {
+      const sla = await window.api.getSLAMetrics();
+      if (!sla) return;
+
+      const avgRespEl = document.getElementById('slaAvgResponse');
+      const avgResEl = document.getElementById('slaAvgResolution');
+      const complianceEl = document.getElementById('slaCompliance');
+      const activeEl = document.getElementById('slaActiveLoad');
+
+      if (avgRespEl) {
+        avgRespEl.textContent = sla.avg_response_minutes < 1 ? '< 1m' : `${Math.round(sla.avg_response_minutes)}m`;
+      }
+      if (avgResEl) {
+        avgResEl.textContent = sla.avg_resolution_minutes < 1 ? '< 1m' : `${Math.round(sla.avg_resolution_minutes)}m`;
+      }
+      if (complianceEl) {
+        complianceEl.textContent = `${sla.sla_compliance_pct}%`;
+      }
+      if (activeEl) {
+        activeEl.textContent = `${sla.active_open_tickets} Open`;
+      }
+    } catch (e) {
+      console.warn('[Admin] Failed to update SLA metrics:', e);
     }
   }
 
@@ -269,6 +325,7 @@ class AdminConsole {
     this.bindTicketEvents(container);
     this.renderHeatmap();
     this.checkSevereOutageAlert();
+    if (window.lucide) window.lucide.createIcons();
   }
 
   createTicketCardHtml(t) {
@@ -725,6 +782,15 @@ class AdminConsole {
         await window.api.downloadExport();
       } catch (err) {
         window.ui.showToast(`Export failed: ${err.message}`, 'error');
+      }
+    });
+
+    document.getElementById('btnExportExcel')?.addEventListener('click', async () => {
+      try {
+        await window.api.exportExcel();
+        window.ui.showToast('Exported tickets to Excel (.xlsx)', 'success');
+      } catch (err) {
+        window.ui.showToast(`Excel export failed: ${err.message}`, 'error');
       }
     });
   }
