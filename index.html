@@ -14,120 +14,87 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
   <div class="app-shell portal-hub">
 
-    <!-- Asymmetric Split Hero Section -->
-    <section class="portal-hero-split">
-      <!-- Left Column: Primary Hook & Action -->
-      <div class="hero-content">
-        <h1 class="hero-main-title">
-          Rapid Floor Resolution for <span>Smart India Hackathon</span>
-        </h1>
-        <p class="hero-main-desc">
-          Facing power socket trips, Wi-Fi connectivity dropouts, broken dev boards, or waiting for mentor evaluation? Submit your table request and floor volunteers are dispatched right to your table.
-        </p>
-        <div class="hero-actions-group">
-          <a href="report.html" class="btn-hero-primary" id="btnReportIssue">
-            Report an Issue Now &rarr;
-          </a>
-          <a href="#timelineSection" class="btn-hero-secondary">
-            Event Milestones &darr;
-          </a>
-        </div>
-        <div class="hero-feature-tags">
-          <div class="hero-feature-tag-item">
-            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
-            <span>~2 Min Avg. Dispatch</span>
-          </div>
-          <div class="hero-feature-tag-item">
-            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
-            <span>52 Arena Tables Covered</span>
-          </div>
-          <div class="hero-feature-tag-item">
-            <span style="color: var(--primary-green); font-weight: bold;">&bull;</span>
-            <span>24/7 Floor Support</span>
-          </div>
-        </div>
+    <!-- Unique Spacious Hero Section -->
+    <section class="portal-hero-unique">
+      <div class="portal-badge-pill">
+        <span class="portal-badge-dot"></span>
+        <span>Live Arena Floor Support &bull; Atrium Desk Active</span>
       </div>
 
-      <!-- Right Column: Floating Live Operations Card -->
-      <div class="hero-live-card">
-        <div class="live-card-header">
-          <div>
-            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); display: block;">Arena Overview</span>
-            <div class="live-card-title">Floor Operations Desk</div>
-          </div>
-          <div class="live-card-badge">
-            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--primary-green);"></span>
-            Active Now
-          </div>
-        </div>
+      <h1 class="portal-hero-title">
+        Floor Support for <span>Smart India Hackathon</span>
+      </h1>
 
-        <div class="live-metrics-grid">
-          <div class="live-metric-box">
-            <div class="live-metric-value">&lt; 3m</div>
-            <div class="live-metric-label">Avg. Dispatch</div>
-          </div>
-          <div class="live-metric-box">
-            <div class="live-metric-value">52</div>
-            <div class="live-metric-label">Tables Active</div>
-          </div>
-          <div class="live-metric-box">
-            <div class="live-metric-value">100%</div>
-            <div class="live-metric-label">Resolution Focus</div>
-          </div>
-          <div class="live-metric-box">
-            <div class="live-metric-value">24/7</div>
-            <div class="live-metric-label">Support Coverage</div>
-          </div>
-        </div>
+      <p class="portal-hero-desc">
+        Facing power socket trips, Wi-Fi issues, hardware component requirements, or awaiting mentor review? Request assistance from your table and floor volunteers will arrive right at your station.
+      </p>
 
-        <div class="live-card-wifi">
-          <div>
-            <span style="font-size: 0.76rem; color: var(--text-muted); display: block;">Arena 5GHz Wi-Fi:</span>
-            <span style="font-family: var(--font-mono); font-weight: 600; font-size: 0.88rem; color: var(--text-main);">[Arena Wi-Fi SSID]</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <code style="font-family: var(--font-mono); font-size: 0.82rem; background: #FFFFFF; padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">[Password]</code>
-            <button class="btn btn-outline btn-sm" id="copyWifiBtn" style="padding: 4px 10px; font-size: 0.76rem;">Copy</button>
-          </div>
+      <div class="portal-action-dock">
+        <a href="report.html" class="btn-portal-primary" id="btnReportIssue">
+          <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+          <span>Report an Issue Now</span>
+          <span style="font-size: 1.15rem;">&rarr;</span>
+        </a>
+        <a href="admin.html" class="btn-portal-secondary">
+          <i data-lucide="shield" style="width: 18px; height: 18px;"></i>
+          <span>Volunteer &amp; Mentor Console</span>
+        </a>
+      </div>
+
+      <!-- Floating Minimal Connectivity Strip (No Live Metric Boxes) -->
+      <div class="portal-quick-strip">
+        <div class="quick-strip-item">
+          <i data-lucide="wifi" style="width: 16px; height: 16px; color: var(--primary-green);"></i>
+          <span>5GHz Arena Wi-Fi:</span>
+          <span style="font-family: var(--font-mono); font-weight: 600; color: var(--text-main);">[Arena Wi-Fi SSID]</span>
+          <code style="font-family: var(--font-mono); font-size: 0.8rem; background: var(--bg-subtle); padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-left: 4px;">[Password]</code>
+          <button class="btn btn-outline btn-sm" id="copyWifiBtn" style="padding: 2px 8px; font-size: 0.74rem; margin-left: 4px;">Copy</button>
+        </div>
+        <div class="quick-strip-item" style="font-size: 0.84rem; color: var(--text-muted);">
+          <i data-lucide="map-pin" style="width: 15px; height: 15px; color: var(--primary-green);"></i>
+          <span>Atrium Central Desk &bull; 24/7 Ground Floor</span>
         </div>
       </div>
     </section>
 
-    <!-- Two-Column Floor Guide & Staff Quick Access Section -->
-    <section class="portal-section">
-      <div class="guide-two-col">
-        <!-- Card 1: Support Desk Info -->
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04);">
-          <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); margin-bottom: 6px;">Floor Presence</div>
-          <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Support Desk &amp; Labs</h4>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-            The central floor desk is situated in the <strong>Ground Floor Atrium</strong>, staffed 24/7.
-            Spare electronic components, sensors, and soldering equipment can be checked out at <strong>Hardware Lab 104</strong> with your Team ID.
-          </p>
-          <div style="font-size: 0.82rem; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-color);">
-            Safety Alert: Report damaged sockets or sparking cables immediately.
-          </div>
-        </div>
+    <!-- Unique 3-Track Open Architectural Flow (Replaces boxy action cards) -->
+    <section class="portal-tracks-flow">
+      <div class="track-flow-item">
+        <div class="track-flow-num">TRACK 01</div>
+        <h3 class="track-flow-title">Rapid Table-Side Dispatch</h3>
+        <p class="track-flow-desc">
+          Volunteers are routed directly to your assigned table across Hall A, Hall B, Hall C, and ground labs with real-time status tracking.
+        </p>
+        <a href="report.html" class="track-flow-action">
+          Submit Table Request &rarr;
+        </a>
+      </div>
 
-        <!-- Card 2: Organizer & Volunteer Access -->
-        <div style="background: #FFFFFF; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 4px 16px rgba(0, 115, 102, 0.04); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;">Staff Triage</div>
-            <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Volunteer &amp; Mentor Console</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-              Floor volunteers and technical mentors claim open table complaints, post live dispatch status, and log resolution remarks from the Command Center.
-            </p>
-          </div>
-          <div>
-            <a href="admin.html" class="btn btn-outline" style="width: 100%; font-weight: 600; justify-content: center;">
-              Launch Command Center &rarr;
-            </a>
-          </div>
-        </div>
+      <div class="track-flow-item">
+        <div class="track-flow-num">TRACK 02</div>
+        <h3 class="track-flow-title">Hardware Lab 104 Checkouts</h3>
+        <p class="track-flow-desc">
+          Development boards, sensors, jumper kits, multimeters, and soldering stations available 24/7 with Team ID.
+        </p>
+        <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 500;">
+          Ground Floor Atrium Corridor
+        </span>
+      </div>
+
+      <div class="track-flow-item">
+        <div class="track-flow-num">TRACK 03</div>
+        <h3 class="track-flow-title">Evaluations &amp; Mentorship</h3>
+        <p class="track-flow-desc">
+          Designated technical mentors and jury liaisons assist with architecture blockers, hardware debugging, and evaluation timing.
+        </p>
+        <a href="admin.html" class="track-flow-action">
+          Staff Command Center &rarr;
+        </a>
       </div>
     </section>
 
@@ -146,6 +113,9 @@
   <script src="js/config.js"></script>
   <script src="js/ui-fx.js"></script>
   <script>
+    // Initialize icons
+    if (window.lucide) window.lucide.createIcons();
+
     // Wi-Fi Copy Listener
     const copyWifiAction = () => {
       window.ui.copyText('[Arena Wi-Fi Password]', 'Wi-Fi Password placeholder copied!');
