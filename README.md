@@ -52,13 +52,9 @@ python test_system.py
 
 ---
 
-## Default Access Keys
+## Access Control
 
-| Role | Access Key | Permissions |
-| :--- | :--- | :--- |
-| **Superadmin (Lead Organizer)** | `SIH-OWNER-2027` | Full access, roster management, Excel/CSV export, SLA analytics, audit trail |
-| **Floor Volunteer** | `VOL-ALEX-2027` | Claim tickets, update status, add resolution notes, push notifications |
-| **Tech Mentor** | `MNT-RAMESH-2027` | Claim tickets, resolve technical and hardware issues |
+Access to the Organizer Command Center (`admin.html`) is protected by role-based access keys (**Superadmin**, **Floor Volunteer**, and **Tech Mentor**). Contact the Lead Organizer or Venture Development Centre for authorized credentials.
 
 ---
 
