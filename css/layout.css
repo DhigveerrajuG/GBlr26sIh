@@ -441,7 +441,7 @@
 .community-stat-label {
   font-size: 0.82rem;
   color: var(--text-muted);
-  margin-top: 1px;
+  font-weight: 500;
 }
 
 /* Footer */
