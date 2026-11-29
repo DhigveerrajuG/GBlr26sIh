@@ -26,8 +26,6 @@ class AdminConsole {
     this.bindModals();
     this.bindActions();
     this.bindNotificationControls();
-    this.bindBroadcastAnnouncements();
-    this.bindInventoryModal();
 
     const token = window.api.getAuthToken();
     if (token) {
@@ -103,7 +101,6 @@ class AdminConsole {
     this.refreshTickets();
     this.refreshStats();
     this.refreshSLAMetrics();
-    this.refreshAnnouncements();
     this.connectLiveStream();
     if (window.lucide) window.lucide.createIcons();
   }
@@ -166,15 +163,6 @@ class AdminConsole {
       onTicketUpdated: (ticket) => {
         this.updateLocalTicket(ticket);
         this.refreshStats();
-      },
-      onAnnouncementCreated: () => {
-        this.refreshAnnouncements();
-      },
-      onAnnouncementCleared: () => {
-        this.refreshAnnouncements();
-      },
-      onInventoryUpdated: () => {
-        this.renderAdminInventory();
       }
     });
   }
@@ -466,13 +454,11 @@ class AdminConsole {
     if (!container) return;
 
     const trackedVenues = [
-      { id: 'Hall A', label: 'Hall A', pattern: /hall\s*a/i },
-      { id: 'Hall B', label: 'Hall B', pattern: /hall\s*b/i },
-      { id: 'Hall C', label: 'Hall C', pattern: /hall\s*c/i },
-      { id: 'Lab 104', label: 'Lab 104', pattern: /104/i },
-      { id: 'Lab 105', label: 'Lab 105', pattern: /105/i },
-      { id: 'Workshop', label: 'Workshop', pattern: /workshop/i },
-      { id: 'Stage', label: 'Stage', pattern: /stage/i }
+      { id: 'Main Arena', label: 'Main Arena', pattern: /arena/i },
+      { id: 'Hardware', label: 'Hardware Lab', pattern: /hardware|lab/i },
+      { id: 'Mentor', label: 'Mentor Area', pattern: /mentor/i },
+      { id: 'Stage', label: 'Stage / Desk', pattern: /stage|desk/i },
+      { id: 'N/A', label: 'N/A', pattern: /^n\/a$/i }
     ];
 
     const counts = {};
@@ -853,127 +839,6 @@ class AdminConsole {
       });
     } catch (err) {
       container.innerHTML = `<p style="color: var(--status-critical);">${err.message}</p>`;
-    }
-  }
-
-  // --- Live Broadcast Announcements ---
-  bindBroadcastAnnouncements() {
-    const form = document.getElementById('broadcastAnnouncementForm');
-    const clearBtn = document.getElementById('btnClearAnnouncement');
-
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const input = document.getElementById('announcementInput');
-        const prioritySelect = document.getElementById('announcementPriority');
-        const msg = input.value.trim();
-        const prio = prioritySelect ? prioritySelect.value : 'normal';
-        if (!msg) return;
-
-        try {
-          await window.api.createAnnouncement({ message: msg, priority: prio });
-          input.value = '';
-          window.ui.showToast('Announcement broadcasted to all participant screens!', 'success');
-          if (window.sound) window.sound.playSuccess();
-          this.refreshAnnouncements();
-        } catch (err) {
-          window.ui.showToast('Failed to broadcast: ' + err.message, 'error');
-        }
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', async () => {
-        if (!this.activeAnnouncementId) return;
-        try {
-          await window.api.deleteAnnouncement(this.activeAnnouncementId);
-          this.activeAnnouncementId = null;
-          window.ui.showToast('Active announcement cleared.', 'info');
-          this.refreshAnnouncements();
-        } catch (err) {
-          window.ui.showToast('Failed to clear: ' + err.message, 'error');
-        }
-      });
-    }
-  }
-
-  async refreshAnnouncements() {
-    try {
-      const res = await window.api.getAnnouncements();
-      const preview = document.getElementById('activeAnnouncementPreview');
-      const textEl = document.getElementById('activeAnnText');
-      const badgeEl = document.getElementById('activeAnnPriorityBadge');
-      const metaEl = document.getElementById('activeAnnMeta');
-      const clearBtn = document.getElementById('btnClearAnnouncement');
-
-      if (res && res.announcements && res.announcements.length > 0) {
-        const ann = res.announcements[0];
-        this.activeAnnouncementId = ann.id;
-        if (textEl) textEl.textContent = ann.message;
-        if (badgeEl) {
-          badgeEl.textContent = ann.priority;
-          badgeEl.style.background = ann.priority === 'urgent' ? '#FEE2E2' : '#D1FAE5';
-          badgeEl.style.color = ann.priority === 'urgent' ? '#DC2626' : '#059669';
-        }
-        if (metaEl) {
-          const t = new Date(ann.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          metaEl.textContent = `${ann.created_by || 'Organizer'} • ${t}`;
-        }
-        if (preview) preview.style.display = 'block';
-        if (clearBtn) clearBtn.style.display = 'inline-flex';
-      } else {
-        this.activeAnnouncementId = null;
-        if (preview) preview.style.display = 'none';
-        if (clearBtn) clearBtn.style.display = 'none';
-      }
-    } catch (e) {}
-  }
-
-  // --- Hardware Lab 104 Inventory Management ---
-  bindInventoryModal() {
-    const openBtn = document.getElementById('btnOpenInventoryModal');
-    if (openBtn) {
-      openBtn.addEventListener('click', () => {
-        window.ui.openModal('inventoryModal');
-        this.renderAdminInventory();
-      });
-    }
-  }
-
-  async renderAdminInventory() {
-    const listEl = document.getElementById('adminInventoryList');
-    if (!listEl) return;
-    try {
-      const res = await window.api.getInventory();
-      if (!res || !res.inventory) return;
-
-      listEl.innerHTML = res.inventory.map(item => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:var(--radius-sm);">
-          <div>
-            <strong style="font-size:0.92rem; color:var(--text-main); display:block;">${item.name}</strong>
-            <span style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">${item.item_code} • ${item.status}</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="window.adminConsole.adjustStock('${item.item_code}', -1)" style="padding:2px 8px; font-weight:bold;">-</button>
-            <span style="font-family:var(--font-mono); font-weight:700; font-size:0.95rem; min-width:32px; text-align:center;">${item.available_qty}</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="window.adminConsole.adjustStock('${item.item_code}', 1)" style="padding:2px 8px; font-weight:bold;">+</button>
-            <span style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">/ ${item.total_qty}</span>
-          </div>
-        </div>
-      `).join('');
-    } catch (e) {}
-  }
-
-  async adjustStock(itemCode, delta) {
-    try {
-      const res = await window.api.getInventory();
-      const item = res.inventory.find(i => i.item_code === itemCode);
-      if (!item) return;
-      const newQty = Math.max(0, Math.min(item.total_qty, item.available_qty + delta));
-      await window.api.updateInventory(itemCode, { available_qty: newQty });
-      this.renderAdminInventory();
-    } catch (err) {
-      window.ui.showToast('Stock update failed', 'error');
     }
   }
 }

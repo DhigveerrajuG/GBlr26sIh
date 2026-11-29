@@ -20,7 +20,6 @@ class ParticipantPortal {
     this.bindForm();
     this.bindScrollToForm();
     this.checkCooldown();
-    this.bindAnnouncements();
 
     if (this.activeTicketId) {
       const successCard = document.getElementById('submissionSuccessCard');
@@ -693,40 +692,6 @@ class ParticipantPortal {
         }
       });
     }
-  }
-
-  async bindAnnouncements() {
-    const load = async () => {
-      try {
-        const res = await window.api.getAnnouncements();
-        const banner = document.getElementById('liveAnnouncementBanner');
-        const textEl = document.getElementById('announcementText');
-        const badgeEl = document.getElementById('announcementBadge');
-        const metaEl = document.getElementById('announcementMeta');
-
-        if (res && res.announcements && res.announcements.length > 0) {
-          const ann = res.announcements[0];
-          if (textEl) textEl.textContent = ann.message;
-          if (badgeEl) {
-            badgeEl.textContent = ann.priority === 'urgent' ? '🚨 Urgent Alert' : 'Arena Announcement';
-            badgeEl.style.background = ann.priority === 'urgent' ? '#E11D48' : 'var(--primary-green)';
-          }
-          if (metaEl) {
-            const timeStr = new Date(ann.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            metaEl.textContent = `Posted ${timeStr}`;
-          }
-          if (banner) banner.style.display = 'block';
-        } else {
-          if (banner) banner.style.display = 'none';
-        }
-      } catch (e) {}
-    };
-
-    load();
-    window.api.subscribeEvents({
-      onAnnouncementCreated: () => load(),
-      onAnnouncementCleared: () => load()
-    });
   }
 }
 

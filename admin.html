@@ -56,7 +56,7 @@
         <form id="adminLoginForm" autocomplete="off">
           <div class="form-group" style="margin-bottom:12px;">
             <label for="adminAccessKey" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Floor access key</label>
-            <input type="password" id="adminAccessKey" class="form-input" placeholder="e.g. VOL-ALEX-2027" required autofocus>
+            <input type="password" id="adminAccessKey" class="form-input" placeholder="Enter floor access key" required autofocus>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
         </form>
@@ -109,51 +109,6 @@
         </div>
       </div>
 
-      <!-- Live Broadcast Announcement Control (Superadmin & Lead Organizers) -->
-      <div class="card" style="padding: 16px 20px; margin-bottom: 20px; border-left: 4px solid var(--primary-green); background: var(--bg-surface);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <i data-lucide="radio" style="width:18px; height:18px; color:var(--primary-green);"></i>
-            <strong style="font-size:0.95rem; color:var(--text-main);">Live Arena Broadcast Announcement</strong>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" class="btn btn-outline btn-sm" id="btnOpenInventoryModal" title="Manage Lab 104 Component Stock">
-              <i data-lucide="cpu" style="width:14px; height:14px; margin-right:4px;"></i>
-              Lab 104 Stock
-            </button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnClearAnnouncement" style="display:none; color:#DC2626; border-color:#FECACA;">
-              <i data-lucide="x" style="width:14px; height:14px; margin-right:4px;"></i>
-              Clear Active
-            </button>
-          </div>
-        </div>
-
-        <!-- Active Announcement Display -->
-        <div id="activeAnnouncementPreview" style="display:none; padding:10px 14px; background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span id="activeAnnPriorityBadge" style="font-size:0.7rem; font-weight:700; text-transform:uppercase; padding:2px 6px; border-radius:var(--radius-sm); font-family:var(--font-mono);"></span>
-              <span id="activeAnnText" style="font-size:0.88rem; font-weight:600; color:var(--text-main);"></span>
-            </div>
-            <span id="activeAnnMeta" style="font-size:0.74rem; color:var(--text-muted); font-family:var(--font-mono);"></span>
-          </div>
-        </div>
-
-        <!-- Publish Broadcast Form -->
-        <form id="broadcastAnnouncementForm" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <input type="text" id="announcementInput" class="form-input" style="flex:1; min-width:260px;" placeholder="Broadcast alert to all 52 tables (e.g. Mentoring Round 2 starts in 15 mins)..." required>
-          <select id="announcementPriority" class="form-select" style="width:auto; min-width:110px;">
-            <option value="normal">Normal</option>
-            <option value="urgent">Urgent</option>
-            <option value="info">Info</option>
-          </select>
-          <button type="submit" class="btn btn-primary btn-sm" style="min-height:38px; padding:0 16px;">
-            <i data-lucide="send" style="width:14px; height:14px; margin-right:4px;"></i>
-            Broadcast
-          </button>
-        </form>
-      </div>
-
       <!-- Compact Unified Filter & Status Bar -->
       <div class="command-bar">
         <!-- Status Tabs with integrated counts -->
@@ -177,29 +132,25 @@
           <label for="searchTickets" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Search tickets</label>
           <input type="text" id="searchTickets" class="form-input search-input" placeholder="Search table, team, or issue...">
           <select id="filterVenue" class="form-select venue-select" aria-label="Filter tickets by venue" style="display:none;">
-            <option value="all">All Venues</option>
-            <option value="Hall A">Hall A</option>
-            <option value="Hall B">Hall B</option>
-            <option value="Hall C">Hall C</option>
-            <option value="Lab 104">Lab 104</option>
-            <option value="Lab 105">Lab 105</option>
-            <option value="Workshop">Workshop</option>
-            <option value="Stage">Stage</option>
+            <option value="all">All Zones</option>
+            <option value="Main Arena">Main Arena Floor</option>
+            <option value="Hardware">Hardware &amp; IoT Lab Zone</option>
+            <option value="Mentor">Mentor &amp; Evaluation Area</option>
+            <option value="Stage">Stage / Presentation Zone</option>
+            <option value="N/A">N/A</option>
           </select>
         </div>
 
-        <!-- 1-Tap Aisle & Hall Quick Filter Pills -->
+        <!-- 1-Tap Zone Quick Filter Pills -->
         <div class="hall-pills-bar" id="hallPillsContainer" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px solid var(--border-color);">
           <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-right:4px;">
-            Aisle / Zone:
+            Zone:
           </span>
           <button type="button" class="btn btn-hall-pill active" data-venue="all">All Zones</button>
-          <button type="button" class="btn btn-hall-pill" data-venue="Hall A">Hall A (T1-18)</button>
-          <button type="button" class="btn btn-hall-pill" data-venue="Hall B">Hall B (T19-36)</button>
-          <button type="button" class="btn btn-hall-pill" data-venue="Hall C">Hall C (T37-52)</button>
-          <button type="button" class="btn btn-hall-pill" data-venue="Lab 104">Lab 104</button>
-          <button type="button" class="btn btn-hall-pill" data-venue="Lab 105">Lab 105</button>
-          <button type="button" class="btn btn-hall-pill" data-venue="Stage">Stage / Atrium</button>
+          <button type="button" class="btn btn-hall-pill" data-venue="Main Arena">Main Arena</button>
+          <button type="button" class="btn btn-hall-pill" data-venue="Hardware">Hardware Lab</button>
+          <button type="button" class="btn btn-hall-pill" data-venue="Stage">Stage / Desk</button>
+          <button type="button" class="btn btn-hall-pill" data-venue="N/A">N/A</button>
         </div>
       </div>
 
@@ -356,33 +307,6 @@
       </div>
       <div style="max-height:480px; overflow:auto; border-radius:var(--radius-sm); border:1px solid var(--border-color); background:var(--bg-subtle); padding:8px;">
         <img id="photoModalImg" src="" alt="Issue" style="max-width:100%; height:auto; border-radius:var(--radius-sm); display:block; margin:0 auto;">
-      </div>
-    </div>
-  </div>
-
-  <!-- Hardware Lab 104 Inventory Management Modal -->
-  <div class="modal-backdrop" id="inventoryModal">
-    <div class="modal-content" style="max-width:620px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <i data-lucide="cpu" style="width:20px; height:20px; color:var(--primary-green);"></i>
-          <h3 style="font-family:var(--font-display); font-weight:700; font-size:1.1rem; color:var(--primary-green); margin:0;">
-            Hardware Lab 104 Stock
-          </h3>
-        </div>
-        <button class="btn-icon" data-close-modal="inventoryModal">&times;</button>
-      </div>
-
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">
-        Adjust available component quantities. Updates synchronize in real time to the participant portal.
-      </p>
-
-      <div id="adminInventoryList" style="display:flex; flex-direction:column; gap:10px; max-height:420px; overflow-y:auto; padding-right:4px;">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <div style="margin-top:16px; text-align:right;">
-        <button type="button" class="btn btn-outline btn-sm" data-close-modal="inventoryModal">Close</button>
       </div>
     </div>
   </div>
