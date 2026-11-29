@@ -37,7 +37,7 @@ class ParticipantPortal {
     const cat = document.getElementById('category');
 
     if (venue) {
-      venue.innerHTML = `<option value="" disabled selected>Select venue / hall...</option>` +
+      venue.innerHTML = `<option value="" disabled selected>Select venue / zone (or TBA)...</option>` +
         window.SIH_CONFIG.VENUES.map(v => `<option value="${v}">${v}</option>`).join('');
     }
 
@@ -633,7 +633,7 @@ class ParticipantPortal {
         teamName = teamNo.toLowerCase().startsWith('table') ? teamNo : `Table ${teamNo}`;
       }
       if (!venue) {
-        venue = 'Main Arena — Hall A';
+        venue = 'To Be Announced (TBA)';
       }
 
       localStorage.setItem(window.SIH_CONFIG.STORAGE_KEYS.SAVED_TEAM, teamName);

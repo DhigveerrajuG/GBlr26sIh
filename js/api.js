@@ -111,7 +111,7 @@ class LocalStorageDataStore {
       anns = [
         {
           id: 1,
-          message: 'Smart India Hackathon 2027 Floor Operations Active in Arena Halls A, B & C. Floor volunteers patrolling all aisles.',
+          message: 'Smart India Hackathon 2027 Floor Operations Active across All Tables. Floor volunteers patrolling all aisles.',
           priority: 'normal',
           created_at: new Date().toISOString(),
           created_by: 'Lead Organizer (superadmin)',
@@ -226,7 +226,7 @@ class LocalStorageDataStore {
         leader_name: body.leaderName || '',
         category: body.category || 'General Query',
         issue: body.issue || '',
-        venue: body.venue || 'Main Arena — Hall A',
+        venue: body.venue || 'To Be Announced (TBA)',
         status: 'Pending',
         priority: 'Normal',
         remarks: '',

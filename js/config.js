@@ -8,13 +8,11 @@ window.SIH_CONFIG = {
   POLL_INTERVAL_MS: 10000,
 
   VENUES: [
-    'Main Arena — Hall A',
-    'Main Arena — Hall B',
-    'Main Arena — Hall C',
-    'Hardware Lab 104',
-    'Hardware Lab 105',
-    'Main Stage',
-    'Workshop Area'
+    'To Be Announced (TBA)',
+    'Main Arena Floor',
+    'Hardware & IoT Lab Zone',
+    'Mentor & Evaluation Area',
+    'Stage / Presentation Zone'
   ],
 
   CATEGORIES: [
