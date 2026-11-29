@@ -192,17 +192,21 @@ def get_db():
 def init_models():
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
-        if db.query(UserModel).count() == 0:
-            now_iso = datetime.now(timezone.utc).isoformat()
-            default_users = [
-                ("Lead Organizer", "SIH-OWNER-2026", "SIH", "superadmin", "Command Center", "System"),
-                ("Floor Volunteer Alex", "VOL-ALEX-2026", "VOL", "volunteer", "Hall A & B", "System"),
-                ("Tech Mentor Dr. Ramesh", "MNT-RAMESH-2026", "MNT", "mentor", "Hardware & Cloud", "System"),
-            ]
-            for name, key, prefix, role, dept, creator in default_users:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        default_users = [
+            ("Lead Organizer", "SIH-OWNER-2027", "SIH", "superadmin", "Command Center", "System"),
+            ("Floor Volunteer Alex", "VOL-ALEX-2027", "VOL", "volunteer", "Hall A & B", "System"),
+            ("Tech Mentor Dr. Ramesh", "MNT-RAMESH-2027", "MNT", "mentor", "Hardware & Cloud", "System"),
+            ("Lead Organizer (2026)", "SIH-OWNER-2026", "SIH", "superadmin", "Command Center", "System"),
+            ("Floor Volunteer Alex (2026)", "VOL-ALEX-2026", "VOL", "volunteer", "Hall A & B", "System"),
+            ("Tech Mentor Dr. Ramesh (2026)", "MNT-RAMESH-2026", "MNT", "mentor", "Hardware & Cloud", "System"),
+        ]
+        for name, key, prefix, role, dept, creator in default_users:
+            kh = hash_key(key)
+            if not db.query(UserModel).filter(UserModel.key_hash == kh).first():
                 db.add(UserModel(
                     name=name,
-                    key_hash=hash_key(key),
+                    key_hash=kh,
                     key_prefix=prefix,
                     role=role,
                     department=dept,
@@ -210,7 +214,7 @@ def init_models():
                     created_at=now_iso,
                     created_by=creator
                 ))
-            db.commit()
+        db.commit()
 
         if db.query(InventoryModel).count() == 0:
             default_items = [

@@ -111,7 +111,7 @@ class LocalStorageDataStore {
       anns = [
         {
           id: 1,
-          message: 'Smart India Hackathon 2026 Floor Operations Active in Arena Halls A, B & C. Floor volunteers patrolling all aisles.',
+          message: 'Smart India Hackathon 2027 Floor Operations Active in Arena Halls A, B & C. Floor volunteers patrolling all aisles.',
           priority: 'normal',
           created_at: new Date().toISOString(),
           created_by: 'Lead Organizer (superadmin)',

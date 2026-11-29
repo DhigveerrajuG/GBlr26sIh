@@ -148,7 +148,7 @@ def run_tests(port=8000):
     print("✅ 6. Invalid key authentication correctly rejected (401)")
 
     # 7. Authentication - Floor Volunteer Login
-    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": "VOL-ALEX-2026"})
+    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": "VOL-ALEX-2027"})
     assert status == 200 and res.get('success'), "Volunteer login failed"
     vol_token = res['token']
     assert res['user']['role'] == 'volunteer'
@@ -174,7 +174,7 @@ def run_tests(port=8000):
     print("✅ 9. RBAC restriction enforced: Volunteer blocked from Superadmin user management (403)")
 
     # 10. Authentication - Superadmin Login
-    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": "SIH-OWNER-2026"})
+    status, res, _ = http_req(f"{base_url}/api/auth/login", method='POST', data={"key": "SIH-OWNER-2027"})
     assert status == 200
     admin_token = res['token']
     assert res['user']['role'] == 'superadmin'

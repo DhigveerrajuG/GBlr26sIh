@@ -3,7 +3,8 @@
  * Deploy as Web App ("Execute as: Me", "Who has access: Anyone")
  */
 
-const SHARED_SECRET = "sih2026-internal-EClub";
+const SHARED_SECRET = "sih2027-internal-EClub";
+const LEGACY_SHARED_SECRET = "sih2026-internal-EClub";
 const COOLDOWN_SECONDS = 10 * 60; // 10 minutes
 
 const COMPLAINTS_SHEET = 'Complaints';
@@ -55,7 +56,7 @@ function doPost(e) {
     return jsonResponse({ error: 'invalid json payload' });
   }
 
-  if (data.secret !== SHARED_SECRET) return jsonResponse({ result: 'unauthorized' });
+  if (data.secret !== SHARED_SECRET && data.secret !== LEGACY_SHARED_SECRET) return jsonResponse({ result: 'unauthorized' });
   if (data.website) return jsonResponse({ result: 'rejected' }); // honeypot caught bot
 
   const cache = CacheService.getScriptCache();

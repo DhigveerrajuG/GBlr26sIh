@@ -7,7 +7,7 @@ const url = require('url');
 const PORT = process.env.PORT || 8000;
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'database.json');
-const SHARED_SECRET = 'sih2026-internal-EClub';
+const SHARED_SECRET = process.env.SHARED_SECRET || 'sih2027-internal-EClub';
 const COOLDOWN_MS = 3 * 60 * 1000; // 3 minutes
 
 // In-memory rate-limiting cache for submissions
@@ -22,6 +22,14 @@ const INITIAL_DATA = {
   admins: [
     {
       name: 'Organizer Lead',
+      key: 'SIH-OWNER-2027',
+      role: 'Owner',
+      active: true,
+      addedBy: 'System Init',
+      addedOn: new Date().toISOString()
+    },
+    {
+      name: 'Organizer Lead (Legacy)',
       key: 'SIH-OWNER-2026',
       role: 'Owner',
       active: true,
@@ -54,6 +62,14 @@ const INITIAL_DATA = {
     },
     {
       name: 'Desk Volunteer',
+      key: 'SIH-ADMIN-2027',
+      role: 'Volunteer',
+      active: true,
+      addedBy: 'Organizer Lead',
+      addedOn: new Date().toISOString()
+    },
+    {
+      name: 'Desk Volunteer (Legacy)',
       key: 'SIH-ADMIN-2026',
       role: 'Volunteer',
       active: true,

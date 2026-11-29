@@ -152,11 +152,16 @@ def init_db():
 def seed_default_users():
     """Ensure baseline superadmin, volunteers, and mentors exist."""
     default_accounts = [
-        ("Organizer Lead", "SIH-OWNER-2026", "superadmin", "Command Center", "System"),
-        ("Floor Volunteer Alex", "VOL-ALEX-2026", "volunteer", "Hall A & B", "System"),
-        ("Floor Volunteer Priya", "VOL-PRIYA-2026", "volunteer", "Hall C & Hardware", "System"),
-        ("Mentor Dr. Ramesh", "MNT-RAMESH-2026", "mentor", "Hardware & IoT Lab", "System"),
-        ("Mentor Sarah", "MNT-SARAH-2026", "mentor", "Software & Cloud", "System")
+        ("Organizer Lead", "SIH-OWNER-2027", "superadmin", "Command Center", "System"),
+        ("Floor Volunteer Alex", "VOL-ALEX-2027", "volunteer", "Hall A & B", "System"),
+        ("Floor Volunteer Priya", "VOL-PRIYA-2027", "volunteer", "Hall C & Hardware", "System"),
+        ("Mentor Dr. Ramesh", "MNT-RAMESH-2027", "mentor", "Hardware & IoT Lab", "System"),
+        ("Mentor Sarah", "MNT-SARAH-2027", "mentor", "Software & Cloud", "System"),
+        ("Organizer Lead (2026)", "SIH-OWNER-2026", "superadmin", "Command Center", "System"),
+        ("Floor Volunteer Alex (2026)", "VOL-ALEX-2026", "volunteer", "Hall A & B", "System"),
+        ("Floor Volunteer Priya (2026)", "VOL-PRIYA-2026", "volunteer", "Hall C & Hardware", "System"),
+        ("Mentor Dr. Ramesh (2026)", "MNT-RAMESH-2026", "mentor", "Hardware & IoT Lab", "System"),
+        ("Mentor Sarah (2026)", "MNT-SARAH-2026", "mentor", "Software & Cloud", "System")
     ]
 
     with get_connection() as conn:
