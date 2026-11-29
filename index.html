@@ -55,19 +55,6 @@
       </div>
     </nav>
 
-    <!-- Live Broadcast Announcement Banner -->
-    <div id="liveAnnouncementBanner" style="display:none; width:100%; max-width:1200px; margin: 14px auto 0; padding: 12px 18px; border-radius: var(--radius-md); box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1.5px solid var(--border-color); background: var(--bg-surface); animation: fadeIn 0.3s ease;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span id="announcementBadge" style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:3px 8px; border-radius:var(--radius-sm); font-family:var(--font-mono); background:var(--primary-green); color:#FFFFFF;">
-            Arena Announcement
-          </span>
-          <span id="announcementText" style="font-size:0.92rem; font-weight:600; color:var(--text-main);"></span>
-        </div>
-        <span id="announcementMeta" style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);"></span>
-      </div>
-    </div>
-
     <!-- 2. Hero Section -->
     <section class="portal-hero-unique" id="overview">
       <h1 class="portal-hero-title">
@@ -151,19 +138,6 @@
             </p>
           </div>
           <a href="report.html" class="service-card-link">Request Components &rarr;</a>
-        </div>
-
-        <div class="service-card">
-          <div>
-            <div class="service-icon-wrap">
-              <i data-lucide="users" style="width: 22px; height: 22px;"></i>
-            </div>
-            <h3 class="service-card-title" style="margin-top: 14px;">Mentorship &amp; Jury</h3>
-            <p class="service-card-desc">
-              Architecture roadblock consultation, domain expert evaluation rounds, and jury review coordination.
-            </p>
-          </div>
-          <a href="report.html" class="service-card-link">Request Mentor Review &rarr;</a>
         </div>
       </div>
     </section>
@@ -363,51 +337,9 @@
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui-fx.js"></script>
   <script>
     // Initialize Lucide icons
     if (window.lucide) window.lucide.createIcons();
-
-    // Live Announcements
-    async function loadAnnouncements() {
-      try {
-        const res = await window.api.getAnnouncements();
-        const banner = document.getElementById('liveAnnouncementBanner');
-        const textEl = document.getElementById('announcementText');
-        const badgeEl = document.getElementById('announcementBadge');
-        const metaEl = document.getElementById('announcementMeta');
-
-        if (res && res.announcements && res.announcements.length > 0) {
-          const ann = res.announcements[0];
-          textEl.textContent = ann.message;
-          if (badgeEl) {
-            badgeEl.textContent = ann.priority === 'urgent' ? '🚨 Urgent Alert' : 'Arena Announcement';
-            badgeEl.style.background = ann.priority === 'urgent' ? '#E11D48' : 'var(--primary-green)';
-          }
-          if (metaEl) {
-            const timeStr = new Date(ann.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            metaEl.textContent = `Posted ${timeStr}`;
-          }
-          banner.style.display = 'block';
-        } else {
-          if (banner) banner.style.display = 'none';
-        }
-      } catch (e) {}
-    }
-
-    // Initial load & real-time updates
-    if (window.api) {
-      loadAnnouncements();
-
-      if (window.api.subscribeEvents) {
-        window.api.subscribeEvents({
-          onAnnouncementCreated: () => loadAnnouncements(),
-          onAnnouncementCleared: () => loadAnnouncements()
-        });
-      }
-    }
 
     // Interactive FAQ Accordion
     document.querySelectorAll('.faq-question').forEach(btn => {

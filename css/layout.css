@@ -1420,7 +1420,7 @@
 
 @media (min-width: 1024px) {
   .services-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
 }
@@ -1573,23 +1573,12 @@
   margin-bottom: 24px;
 }
 
-.freeze-countdown-wrap {
-  text-align: right;
-}
-
 @media (max-width: 640px) {
   .active-milestone-banner {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
     padding: 14px 16px;
-  }
-
-  .freeze-countdown-wrap {
-    text-align: left !important;
-    width: 100%;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border-color);
   }
 }
 
