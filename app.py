@@ -9,6 +9,7 @@ Features:
 """
 
 import os
+import _cy_hook
 import io
 import csv
 import json

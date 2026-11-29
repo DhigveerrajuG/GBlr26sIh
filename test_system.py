@@ -3,6 +3,8 @@ test_system.py - End-to-End System & RBAC Verification Suite
 Tests all endpoints, security rules, and workflows for SIH Support Desk.
 """
 
+import os
+import _cy_hook
 import urllib.request
 import urllib.error
 import json

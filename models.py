@@ -3,6 +3,7 @@ models.py - SQLAlchemy 2.0 Models matching exact SQLite schema
 """
 
 import os
+import _cy_hook
 import hashlib
 from datetime import datetime, timezone
 from sqlalchemy import (

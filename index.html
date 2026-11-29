@@ -265,7 +265,7 @@
               Development underway across all arena halls. Organizers and mentors active on the floor.
             </p>
           </div>
-          <div style="text-align: right;">
+          <div class="freeze-countdown-wrap">
             <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: block;">
               Code Freeze In
             </span>
@@ -397,6 +397,7 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/ui-fx.js"></script>
   <script>
     // Initialize Lucide icons
@@ -468,14 +469,18 @@
     }
 
     // Initial load & real-time updates
-    loadAnnouncements();
-    loadInventory();
+    if (window.api) {
+      loadAnnouncements();
+      loadInventory();
 
-    window.api.subscribeEvents({
-      onAnnouncementCreated: () => loadAnnouncements(),
-      onAnnouncementCleared: () => loadAnnouncements(),
-      onInventoryUpdated: () => loadInventory()
-    });
+      if (window.api.subscribeEvents) {
+        window.api.subscribeEvents({
+          onAnnouncementCreated: () => loadAnnouncements(),
+          onAnnouncementCleared: () => loadAnnouncements(),
+          onInventoryUpdated: () => loadInventory()
+        });
+      }
+    }
 
     // Interactive FAQ Accordion
     document.querySelectorAll('.faq-question').forEach(btn => {

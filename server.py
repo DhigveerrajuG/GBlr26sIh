@@ -4,6 +4,7 @@ Powered by FastAPI, Uvicorn, and SQLAlchemy 2.0 with OpenAPI 3.0 Documentation.
 """
 
 import os
+import _cy_hook
 import sys
 
 PORT = int(os.environ.get('PORT', 8000))
