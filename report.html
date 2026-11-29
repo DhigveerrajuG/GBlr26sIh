@@ -29,6 +29,19 @@
       <a href="index.html" class="btn btn-outline btn-sm" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">&larr; Back to Home</a>
     </div>
 
+    <!-- Live Broadcast Announcement Banner -->
+    <div id="liveAnnouncementBanner" style="display:none; width:100%; margin: 0 0 20px; padding: 12px 18px; border-radius: var(--radius-md); box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1.5px solid var(--border-color); background: var(--bg-surface); animation: fadeIn 0.3s ease;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="announcementBadge" style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:3px 8px; border-radius:var(--radius-sm); font-family:var(--font-mono); background:var(--primary-green); color:#FFFFFF;">
+            Arena Announcement
+          </span>
+          <span id="announcementText" style="font-size:0.92rem; font-weight:600; color:var(--text-main);"></span>
+        </div>
+        <span id="announcementMeta" style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);"></span>
+      </div>
+    </div>
+
     <!-- Main Helpdesk Form Container -->
     <div id="helpdeskCard">
 
@@ -71,49 +84,52 @@
 
       <!-- Complaint Form -->
       <form id="ticketForm" autocomplete="off" class="stagger">
+        <!-- Main Quick Fields -->
         <div class="grid-2">
-          <!-- Table No. (Autofills team, leader & venue) -->
+          <!-- Table No. (Instant Autofill) -->
           <div class="form-group">
             <label class="form-label" for="teamNo">Table No. <span class="required">*</span></label>
-            <input type="text" id="teamNo" list="tableSuggestions" class="form-input" placeholder="e.g. 14 or Table 14" required>
+            <input type="text" id="teamNo" list="tableSuggestions" class="form-input" placeholder="e.g. 14 or Table 14" required autofocus>
             <datalist id="tableSuggestions"></datalist>
             <div id="autofillNotice" style="display:none; font-size:0.78rem; color:var(--primary-green); font-weight:600; margin-top:5px;">
               Auto-filled: <span id="autofillTeamName"></span>
             </div>
           </div>
 
-          <!-- Team Name (Autofills table, leader & venue) -->
+          <!-- Issue Type -->
           <div class="form-group">
-            <label class="form-label" for="teamName">Team Name <span class="required">*</span></label>
-            <input type="text" id="teamName" list="teamSuggestions" class="form-input" placeholder="e.g. CodeCrafters" required>
-            <datalist id="teamSuggestions"></datalist>
+            <label class="form-label" for="category">Issue Type <span class="required">*</span></label>
+            <select id="category" class="form-select" required></select>
           </div>
-        </div>
-
-        <div class="grid-2">
-          <!-- Team Leader Name (Autofills table, team & venue) -->
-          <div class="form-group">
-            <label class="form-label" for="leaderName">Team Leader Name <span class="required">*</span></label>
-            <input type="text" id="leaderName" list="leaderSuggestions" class="form-input" placeholder="e.g. Rohan Gupta" required>
-            <datalist id="leaderSuggestions"></datalist>
-          </div>
-
-          <!-- Venue / Hall -->
-          <div class="form-group">
-            <label class="form-label" for="venueSelect">Venue / Hall <span class="required">*</span></label>
-            <select id="venueSelect" class="form-select" required></select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="category">Issue Type <span class="required">*</span></label>
-          <select id="category" class="form-select" required></select>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="issue">What do you need help with? <span class="required">*</span></label>
-          <textarea id="issue" class="form-textarea" rows="3" placeholder="Briefly describe the problem..." required></textarea>
+          <textarea id="issue" class="form-textarea" rows="3" placeholder="Describe the problem (e.g. power socket tripped, Wi-Fi dropping, need soldering iron)..." required></textarea>
         </div>
+
+        <!-- Optional Team & Location Details -->
+        <details style="margin-bottom: 18px; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px;">
+          <summary style="font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; user-select: none;">
+            + Team &amp; Venue Details (Optional / Auto-filled)
+          </summary>
+          <div class="grid-2" style="margin-top: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="teamName">Team Name <span style="font-weight: normal; color: var(--text-muted);">(Optional)</span></label>
+              <input type="text" id="teamName" list="teamSuggestions" class="form-input" placeholder="e.g. CodeCrafters">
+              <datalist id="teamSuggestions"></datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leaderName">Team Leader <span style="font-weight: normal; color: var(--text-muted);">(Optional)</span></label>
+              <input type="text" id="leaderName" list="leaderSuggestions" class="form-input" placeholder="e.g. Rohan Gupta">
+              <datalist id="leaderSuggestions"></datalist>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 10px; margin-bottom: 4px;">
+            <label class="form-label" for="venueSelect">Venue / Arena Zone</label>
+            <select id="venueSelect" class="form-select"></select>
+          </div>
+        </details>
 
         <!-- Optional Photo or Screenshot Attachment -->
         <div class="form-group" style="margin-bottom: 22px;">
@@ -141,20 +157,16 @@
       </form>
     </div>
 
-    <!-- Arena Wi-Fi & Central Helpdesk Info -->
-    <div style="margin-top:28px; padding:20px 24px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+    <!-- Arena Floor Operations & Emergency Helpdesk Info -->
+    <div style="margin-top:28px; padding:18px 22px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md);">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-          <span style="font-size:0.84rem; color:var(--text-muted);">Arena Wi-Fi:</span>
-          <span style="font-family:var(--font-mono); font-weight:600; font-size:0.92rem; margin-left:6px;">[Arena Wi-Fi SSID]</span>
-        </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <code style="font-family:var(--font-mono); font-size:0.84rem; background:var(--bg-subtle); padding:5px 10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">[Password]</code>
-          <button class="btn btn-outline btn-sm" id="copyWifiBtn">Copy</button>
+          <i data-lucide="map-pin" style="width:16px; height:16px; color:var(--primary-green);"></i>
+          <span style="font-size:0.88rem; color:var(--text-main); font-weight:500;">Floor Volunteers active across Arena Halls A, B &amp; C</span>
         </div>
-      </div>
-      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:12px; border-top:1px solid var(--border-color); padding-top:10px;">
-        <strong>Support Desk:</strong> Ground floor atrium (24/7) &bull; Safety: report damaged sockets immediately.
+        <div style="font-size:0.84rem; color:var(--text-muted);">
+          Urgent assistance? Visit <strong>Ground Floor Atrium Operations Desk</strong>
+        </div>
       </div>
     </div>
 

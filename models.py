@@ -137,6 +137,50 @@ class AuditLogModel(Base):
             "details": self.details
         }
 
+class AnnouncementModel(Base):
+    __tablename__ = "announcements"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    message = Column(Text, nullable=False)
+    priority = Column(String(20), default="normal")  # info, normal, urgent
+    created_at = Column(String(50), nullable=False)
+    created_by = Column(String(100), default="Lead Organizer")
+    active = Column(Integer, default=1)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "message": self.message,
+            "priority": self.priority,
+            "created_at": self.created_at,
+            "created_by": self.created_by,
+            "active": bool(self.active)
+        }
+
+class InventoryModel(Base):
+    __tablename__ = "inventory"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    item_code = Column(String(50), unique=True, nullable=False, index=True)
+    name = Column(String(100), nullable=False)
+    category = Column(String(50), default="Hardware")
+    available_qty = Column(Integer, default=0)
+    total_qty = Column(Integer, default=0)
+    status = Column(String(30), default="Available")
+    lab_location = Column(String(50), default="Hardware Lab 104")
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "item_code": self.item_code,
+            "name": self.name,
+            "category": self.category,
+            "available_qty": self.available_qty,
+            "total_qty": self.total_qty,
+            "status": self.status,
+            "lab_location": self.lab_location
+        }
+
 def get_db():
     db = SessionLocal()
     try:
@@ -164,5 +208,26 @@ def init_models():
                     active=1,
                     created_at=now_iso,
                     created_by=creator
+                ))
+            db.commit()
+
+        if db.query(InventoryModel).count() == 0:
+            default_items = [
+                ("ESP32-WROOM", "ESP32 DevKit V1 (Wi-Fi + BLE)", "Dev Boards", 18, 20, "Available", "Hardware Lab 104"),
+                ("ARD-UNO-R3", "Arduino Uno Rev3 + Cable", "Dev Boards", 12, 15, "Available", "Hardware Lab 104"),
+                ("RPI-4B-4GB", "Raspberry Pi 4 Model B (4GB)", "SBC", 4, 10, "Low Stock", "Hardware Lab 104"),
+                ("JUMP-MM-MF", "Jumper Wires 40-pin (M-M / M-F)", "Accessories", 35, 40, "Available", "Hardware Lab 104"),
+                ("DMM-FLK-101", "Digital Multimeter + Probes", "Test Equipment", 8, 8, "Available", "Hardware Lab 104"),
+                ("SOLDER-STN", "Temperature Controlled Soldering Station", "Bench Tools", 3, 4, "Available", "Hardware Lab 104")
+            ]
+            for code, name, cat, avail, total, status, loc in default_items:
+                db.add(InventoryModel(
+                    item_code=code,
+                    name=name,
+                    category=cat,
+                    available_qty=avail,
+                    total_qty=total,
+                    status=status,
+                    lab_location=loc
                 ))
             db.commit()

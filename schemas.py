@@ -9,12 +9,12 @@ from typing import Optional, List, Dict, Any
 class TicketCreate(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    team_name: str = Field(..., alias="teamName", min_length=1, max_length=100)
     team_no: str = Field(..., alias="teamNo", min_length=1, max_length=50)
+    team_name: Optional[str] = Field(default="", alias="teamName", max_length=100)
     leader_name: Optional[str] = Field(default="", alias="leaderName", max_length=100)
     category: str = Field(..., min_length=1, max_length=100)
     issue: str = Field(..., min_length=1, max_length=2000)
-    venue: str = Field(..., min_length=1, max_length=100)
+    venue: Optional[str] = Field(default="Main Arena", max_length=100)
     track: Optional[str] = Field(default="general", max_length=50)
     photo: Optional[str] = Field(default=None, description="Base64 data URL of attached photo/screenshot")
     device_id: Optional[str] = Field(default=None, alias="deviceId", max_length=100)
@@ -72,6 +72,14 @@ class SLAMetrics(BaseModel):
     sla_compliance_pct: float
     category_breakdown: Dict[str, int]
     venue_breakdown: Dict[str, int]
+
+class AnnouncementCreate(BaseModel):
+    message: str = Field(..., min_length=1, max_length=1000)
+    priority: Optional[str] = Field(default="normal", pattern="^(info|normal|urgent)$")
+
+class InventoryUpdate(BaseModel):
+    available_qty: Optional[int] = Field(default=None, ge=0)
+    status: Optional[str] = Field(default=None)
 
 class HeatmapVenueItem(BaseModel):
     venue: str

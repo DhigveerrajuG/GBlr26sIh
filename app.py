@@ -33,6 +33,7 @@ from sqlalchemy import select, func, desc, or_, and_
 import models
 from models import (
     get_db, TicketModel, UserModel, SessionModel, AuditLogModel,
+    AnnouncementModel, InventoryModel,
     hash_key, init_models
 )
 import schemas
@@ -228,15 +229,18 @@ async def create_ticket(
     ticket_seq = f"SIH-{count + 1:04d}"
     now_iso = datetime.now(timezone.utc).isoformat()
 
+    resolved_team_name = (ticket_in.team_name or "").strip() or f"Table {ticket_in.team_no}"
+    resolved_venue = (ticket_in.venue or "").strip() or "Main Arena"
+
     ticket = TicketModel(
         ticket_id=ticket_seq,
         timestamp=now_iso,
-        team_name=ticket_in.team_name,
+        team_name=resolved_team_name,
         team_no=ticket_in.team_no,
         leader_name=ticket_in.leader_name or "",
         category=ticket_in.category,
         issue=ticket_in.issue,
-        venue=ticket_in.venue,
+        venue=resolved_venue,
         status="Pending",
         priority="Normal",
         remarks="",
@@ -265,7 +269,8 @@ async def create_ticket(
     return {
         "success": True,
         "message": "Ticket created successfully",
-        "ticket": ticket_dict
+        "ticket": ticket_dict,
+        "ticket_id": ticket.ticket_id
     }
 
 @app.get("/api/tickets", tags=["Tickets"])
@@ -759,6 +764,107 @@ def export_excel(
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         headers={"Content-Disposition": 'attachment; filename="sih_support_desk_tickets.xlsx"'}
     )
+
+# ================= ANNOUNCEMENTS & INVENTORY =================
+
+@app.get("/api/announcements", tags=["Broadcast"])
+def list_announcements(db: Session = Depends(get_db)):
+    """Fetch all active live broadcast announcements for arena banners."""
+    items = db.query(AnnouncementModel).filter(AnnouncementModel.active == 1).order_by(desc(AnnouncementModel.id)).all()
+    return {
+        "success": True,
+        "announcements": [item.to_dict() for item in items]
+    }
+
+@app.post("/api/announcements", status_code=status.HTTP_201_CREATED, tags=["Broadcast"])
+async def create_announcement(
+    ann_in: schemas.AnnouncementCreate,
+    db: Session = Depends(get_db),
+    user: UserModel = Depends(require_role(["superadmin", "volunteer", "mentor"]))
+):
+    """Publish a live broadcast announcement to all participant and volunteer screens."""
+    now_iso = datetime.now(timezone.utc).isoformat()
+    # Deactivate previous active announcements if keeping single banner clean
+    db.query(AnnouncementModel).filter(AnnouncementModel.active == 1).update({"active": 0})
+    
+    ann = AnnouncementModel(
+        message=ann_in.message.strip(),
+        priority=ann_in.priority or "normal",
+        created_at=now_iso,
+        created_by=f"{user.name} ({user.role})",
+        active=1
+    )
+    db.add(ann)
+    db.commit()
+    db.refresh(ann)
+
+    log_audit(db, "BROADCAST_ANNOUNCEMENT", f"Broadcast announcement: {ann.message[:80]}", user=user)
+
+    ann_dict = ann.to_dict()
+    await sse_manager.broadcast("announcement_created", ann_dict)
+
+    return {"success": True, "announcement": ann_dict}
+
+@app.delete("/api/announcements/{ann_id}", tags=["Broadcast"])
+async def delete_announcement(
+    ann_id: int,
+    db: Session = Depends(get_db),
+    user: UserModel = Depends(require_role(["superadmin", "volunteer", "mentor"]))
+):
+    """Clear/dismiss a broadcast announcement banner."""
+    ann = db.query(AnnouncementModel).filter(AnnouncementModel.id == ann_id).first()
+    if not ann:
+        raise HTTPException(status_code=404, detail="Announcement not found")
+    ann.active = 0
+    db.commit()
+
+    log_audit(db, "CLEAR_ANNOUNCEMENT", f"Cleared announcement ID {ann_id}", user=user)
+    await sse_manager.broadcast("announcement_cleared", {"id": ann_id})
+
+    return {"success": True, "id": ann_id}
+
+@app.get("/api/inventory", tags=["Inventory"])
+def list_inventory(db: Session = Depends(get_db)):
+    """Fetch Hardware Lab 104 real-time component availability."""
+    items = db.query(InventoryModel).order_by(InventoryModel.id).all()
+    return {
+        "success": True,
+        "inventory": [item.to_dict() for item in items]
+    }
+
+@app.patch("/api/inventory/{item_code}", tags=["Inventory"])
+async def update_inventory(
+    item_code: str,
+    update_in: schemas.InventoryUpdate,
+    db: Session = Depends(get_db),
+    user: UserModel = Depends(require_role(["superadmin", "volunteer", "mentor"]))
+):
+    """Update stock or availability status of a Hardware Lab 104 component."""
+    item = db.query(InventoryModel).filter(InventoryModel.item_code == item_code).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Inventory item not found")
+
+    if update_in.available_qty is not None:
+        item.available_qty = update_in.available_qty
+        if item.available_qty == 0:
+            item.status = "Depleted"
+        elif item.available_qty <= 4:
+            item.status = "Low Stock"
+        else:
+            item.status = "Available"
+
+    if update_in.status:
+        item.status = update_in.status
+
+    db.commit()
+    db.refresh(item)
+
+    log_audit(db, "UPDATE_INVENTORY", f"Updated {item.name}: {item.available_qty}/{item.total_qty} ({item.status})", user=user)
+    
+    item_dict = item.to_dict()
+    await sse_manager.broadcast("inventory_updated", item_dict)
+
+    return {"success": True, "item": item_dict}
 
 # ================= STATIC FILES & PAGE ROUTING =================
 

@@ -83,8 +83,15 @@ class NotificationEngine {
     }
   }
 
-  // Incoming ticket notification chime for volunteers (bright, pleasant 2-tone chime)
+  // Incoming ticket notification chime for volunteers (bright, pleasant 2-tone chime + mobile vibration)
   playAlert() {
+    // 1. Mobile haptic vibration alert (2 bursts)
+    if ("vibrate" in navigator) {
+      try {
+        navigator.vibrate([250, 100, 250]);
+      } catch (e) {}
+    }
+
     if (!this.enabled) return;
     this.init();
     if (!this.ctx) return;
@@ -219,3 +226,4 @@ class NotificationEngine {
 
 window.sound = new NotificationEngine();
 window.notify = window.sound;
+window.sihAudio = window.sound;

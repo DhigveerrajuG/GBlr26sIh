@@ -55,6 +55,19 @@
       </div>
     </nav>
 
+    <!-- Live Broadcast Announcement Banner -->
+    <div id="liveAnnouncementBanner" style="display:none; width:100%; max-width:1200px; margin: 14px auto 0; padding: 12px 18px; border-radius: var(--radius-md); box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1.5px solid var(--border-color); background: var(--bg-surface); animation: fadeIn 0.3s ease;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="announcementBadge" style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:3px 8px; border-radius:var(--radius-sm); font-family:var(--font-mono); background:var(--primary-green); color:#FFFFFF;">
+            Arena Announcement
+          </span>
+          <span id="announcementText" style="font-size:0.92rem; font-weight:600; color:var(--text-main);"></span>
+        </div>
+        <span id="announcementMeta" style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);"></span>
+      </div>
+    </div>
+
     <!-- 2. Hero Section -->
     <section class="portal-hero-unique" id="overview">
       <h1 class="portal-hero-title">
@@ -62,7 +75,7 @@
       </h1>
 
       <p class="portal-hero-desc">
-        Facing power socket trips, Wi-Fi connectivity issues, hardware component requirements, or awaiting mentor review? Request immediate assistance from your table and floor volunteers will arrive right at your station.
+        Fast, on-demand assistance for all 52 hackathon tables. Report power, network, or hardware issues — floor volunteers arrive directly at your table.
       </p>
 
       <div class="portal-action-dock">
@@ -77,18 +90,15 @@
         </a>
       </div>
 
-      <!-- Floating Minimal Connectivity Strip -->
+      <!-- Quick Location & Floor Presence Strip -->
       <div class="portal-quick-strip">
         <div class="quick-strip-item">
-          <i data-lucide="wifi" style="width: 16px; height: 16px; color: var(--primary-green);"></i>
-          <span>5GHz Arena Wi-Fi:</span>
-          <span style="font-family: var(--font-mono); font-weight: 600; color: var(--text-main);">[Arena Wi-Fi SSID]</span>
-          <code style="font-family: var(--font-mono); font-size: 0.8rem; background: var(--bg-subtle); padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-left: 4px;">[Password]</code>
-          <button class="btn btn-outline btn-sm" id="copyWifiBtn" style="padding: 2px 8px; font-size: 0.74rem; margin-left: 4px;">Copy</button>
+          <i data-lucide="check-circle" style="width: 16px; height: 16px; color: var(--primary-green);"></i>
+          <span>52 Hackathon Tables Active across Arena Halls A, B &amp; C</span>
         </div>
         <div class="quick-strip-item" style="font-size: 0.84rem; color: var(--text-muted);">
           <i data-lucide="map-pin" style="width: 15px; height: 15px; color: var(--primary-green);"></i>
-          <span>Atrium Central Desk &bull; 24/7 Ground Floor</span>
+          <span>Atrium Central Operations &bull; 24/7 Ground Floor</span>
         </div>
       </div>
     </section>
@@ -203,6 +213,31 @@
             <i data-lucide="map-pin" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
             Tables 1 to 52
           </div>
+        </div>
+      </div>
+
+      <!-- Hardware Lab 104 Real-Time Inventory Counter -->
+      <div class="card" style="margin-top: 24px; padding: 22px 26px; border: 1.5px solid var(--border-color); background: var(--bg-surface); border-radius: var(--radius-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="section-tag" style="margin-bottom:0;">Live Stock</span>
+              <h3 style="font-size:1.15rem; font-weight:700; color:var(--text-main); margin:0;">
+                Hardware Lab 104 — Component Counter
+              </h3>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px; margin-bottom:0;">
+              Real-time checkout availability for microcontrollers, dev boards, and lab benches.
+            </p>
+          </div>
+          <a href="report.html" class="btn btn-primary btn-sm" style="padding: 6px 14px; font-size: 0.82rem;">
+            <i data-lucide="cpu" style="width:14px; height:14px; margin-right:4px;"></i>
+            Request Components
+          </a>
+        </div>
+
+        <div id="hardwareInventoryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px;">
+          <!-- Loaded dynamically via JS -->
         </div>
       </div>
     </section>
@@ -367,11 +402,80 @@
     // Initialize Lucide icons
     if (window.lucide) window.lucide.createIcons();
 
-    // Wi-Fi Copy Listener
-    const copyWifiAction = () => {
-      window.ui.copyText('[Arena Wi-Fi Password]', 'Wi-Fi Password placeholder copied!');
-    };
-    document.getElementById('copyWifiBtn')?.addEventListener('click', copyWifiAction);
+    // Live Announcements
+    async function loadAnnouncements() {
+      try {
+        const res = await window.api.getAnnouncements();
+        const banner = document.getElementById('liveAnnouncementBanner');
+        const textEl = document.getElementById('announcementText');
+        const badgeEl = document.getElementById('announcementBadge');
+        const metaEl = document.getElementById('announcementMeta');
+
+        if (res && res.announcements && res.announcements.length > 0) {
+          const ann = res.announcements[0];
+          textEl.textContent = ann.message;
+          if (badgeEl) {
+            badgeEl.textContent = ann.priority === 'urgent' ? '🚨 Urgent Alert' : 'Arena Announcement';
+            badgeEl.style.background = ann.priority === 'urgent' ? '#E11D48' : 'var(--primary-green)';
+          }
+          if (metaEl) {
+            const timeStr = new Date(ann.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            metaEl.textContent = `Posted ${timeStr}`;
+          }
+          banner.style.display = 'block';
+        } else {
+          if (banner) banner.style.display = 'none';
+        }
+      } catch (e) {}
+    }
+
+    // Hardware Lab 104 Live Inventory Counter
+    async function loadInventory() {
+      try {
+        const res = await window.api.getInventory();
+        const grid = document.getElementById('hardwareInventoryGrid');
+        if (!grid || !res || !res.inventory) return;
+
+        grid.innerHTML = res.inventory.map(item => {
+          let badgeColor = '#059669';
+          let badgeBg = '#D1FAE5';
+          if (item.status === 'Low Stock') {
+            badgeColor = '#D97706';
+            badgeBg = '#FEF3C7';
+          } else if (item.status === 'Depleted') {
+            badgeColor = '#DC2626';
+            badgeBg = '#FEE2E2';
+          }
+
+          return `
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong style="font-size:0.9rem; color:var(--text-main); display:block;">${item.name}</strong>
+                <span style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">${item.category} • ${item.lab_location}</span>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; padding:3px 8px; border-radius:var(--radius-full); background:${badgeBg}; color:${badgeColor}; font-family:var(--font-mono); display:inline-block; margin-bottom:4px;">
+                  ${item.status}
+                </span>
+                <div style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--text-main);">
+                  ${item.available_qty} / ${item.total_qty}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    // Initial load & real-time updates
+    loadAnnouncements();
+    loadInventory();
+
+    window.api.subscribeEvents({
+      onAnnouncementCreated: () => loadAnnouncements(),
+      onAnnouncementCleared: () => loadAnnouncements(),
+      onInventoryUpdated: () => loadInventory()
+    });
 
     // Interactive FAQ Accordion
     document.querySelectorAll('.faq-question').forEach(btn => {

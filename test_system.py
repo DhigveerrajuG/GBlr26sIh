@@ -41,9 +41,15 @@ def http_req(url, method='GET', data=None, headers=None):
             res_data = content.decode('utf-8')
         return e.code, res_data, dict(e.headers)
 
-def run_tests():
-    base_url = "http://127.0.0.1:8000"
-    print("\n--- Starting SIH Support Desk Verification Suite ---")
+def find_free_port():
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(('', 0))
+        return s.getsockname()[1]
+
+def run_tests(port=8000):
+    base_url = f"http://127.0.0.1:{port}"
+    print(f"\n--- Starting SIH Support Desk Verification Suite on port {port} ---")
 
     # 1. Health check
     status, res, _ = http_req(f"{base_url}/api/health")
@@ -253,33 +259,73 @@ def run_tests():
     assert status == 200 and "redoc" in str(res).lower()
     print("✅ 19. OpenAPI 3.0 Documentation verified at /docs and /redoc")
 
-    print("\n🎉 ALL 19 MODERNIZATION VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
+    # 20. Live Broadcast Announcement Lifecycle
+    status, res, _ = http_req(
+        f"{base_url}/api/announcements",
+        method='POST',
+        data={"message": "Mentoring Round 2 starts in 15 minutes across all halls", "priority": "urgent"},
+        headers={"Authorization": f"Bearer {admin_token}"}
+    )
+    assert status == 201 and res.get('success'), f"Create announcement failed: {res}"
+    ann_id = res['announcement']['id']
+
+    status, res, _ = http_req(f"{base_url}/api/announcements")
+    assert status == 200 and len(res.get('announcements', [])) > 0
+    print("✅ 20. Live Broadcast Announcements verified: Active announcement published")
+
+    status, res, _ = http_req(
+        f"{base_url}/api/announcements/{ann_id}",
+        method='DELETE',
+        headers={"Authorization": f"Bearer {admin_token}"}
+    )
+    assert status == 200 and res.get('success'), f"Delete announcement failed: {res}"
+
+    # 21. Hardware Lab 104 Inventory
+    status, res, _ = http_req(f"{base_url}/api/inventory")
+    assert status == 200 and len(res.get('inventory', [])) >= 6
+    print(f"✅ 21. Hardware Lab 104 Inventory verified: {len(res['inventory'])} component types tracked")
+
+    status, res, _ = http_req(
+        f"{base_url}/api/inventory/ESP32-WROOM",
+        method='PATCH',
+        data={"available_qty": 17},
+        headers={"Authorization": f"Bearer {admin_token}"}
+    )
+    assert status == 200 and res.get('success') and res['item']['available_qty'] == 17
+    print("✅ 21b. Hardware Lab 104 Inventory update verified")
+
+    # 22. Streamlined Ticket Creation (Only Table No, Category, and Issue required)
+    streamlined_dev = f"streamlined-dev-{int(time.time() * 1000)}"
+    status, res, _ = http_req(
+        f"{base_url}/api/tickets",
+        method='POST',
+        data={
+            "teamNo": "42",
+            "category": "Power Socket / Extension Box",
+            "issue": "Spike guard sparking under table 42",
+            "deviceId": streamlined_dev
+        }
+    )
+    t_id = res.get('ticket_id') or (res.get('ticket') and res['ticket'].get('ticket_id'))
+    assert status == 201 and t_id, f"Streamlined ticket failed: {res}"
+    print(f"✅ 22. Streamlined ticket submission without mandatory team name passed: Created {t_id}")
+
+    print("\n🎉 ALL 22 VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉\n")
 
 if __name__ == '__main__':
-    # Start server in thread if not already running
-    server_running = False
+    port = find_free_port()
+    t = threading.Thread(target=run, kwargs={'port': port}, daemon=True)
+    t.start()
+    for _ in range(30):
+        time.sleep(0.25)
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=0.5) as r:
+                if r.status == 200:
+                    break
+        except Exception:
+            pass
     try:
-        with urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=1) as r:
-            if r.status == 200:
-                server_running = True
-                print("Server already running on port 8000")
-    except Exception:
-        pass
-
-    if not server_running:
-        t = threading.Thread(target=run, daemon=True)
-        t.start()
-        for _ in range(25):
-            time.sleep(0.3)
-            try:
-                with urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=0.5) as r:
-                    if r.status == 200:
-                        server_running = True
-                        break
-            except Exception:
-                pass
-    try:
-        run_tests()
+        run_tests(port)
     except Exception as e:
         print("❌ Test failed:", e)
         sys.exit(1)
