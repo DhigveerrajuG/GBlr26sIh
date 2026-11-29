@@ -55,6 +55,17 @@
   .app-shell.portal-hub {
     padding: 0 32px;
   }
+  .app-shell.portal-hub {
+    max-width: 1140px;
+    margin: 32px auto 90px;
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell.portal-hub {
+    padding: 0 32px;
+  }
 }
 
 /* Header Navbar */
