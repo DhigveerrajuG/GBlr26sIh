@@ -25,14 +25,44 @@
 <body>
   <div class="app-shell portal-hub">
 
-    <!-- Unique Spacious Hero Section -->
-    <section class="portal-hero-unique">
+    <!-- 1. Global Sticky Site Navbar -->
+    <nav class="site-navbar">
+      <a href="#overview" class="site-navbar-brand">
+        <img src="images/sih_logo_transparent.png" alt="SIH" class="site-navbar-logo">
+        <div>
+          <div class="site-navbar-title">SIH Support Desk</div>
+          <div class="site-navbar-sub">GITAM University Bengaluru</div>
+        </div>
+      </a>
+
+      <ul class="site-navbar-links">
+        <li><a href="#overview" class="site-nav-link">Overview</a></li>
+        <li><a href="#services" class="site-nav-link">Services</a></li>
+        <li><a href="#facilities" class="site-nav-link">Facilities</a></li>
+        <li><a href="#schedule" class="site-nav-link">Schedule</a></li>
+        <li><a href="#faq" class="site-nav-link">FAQ</a></li>
+      </ul>
+
+      <div class="site-navbar-actions">
+        <a href="admin.html" class="btn btn-outline btn-sm" title="Volunteer & Mentor Console">
+          <i data-lucide="shield" style="width: 14px; height: 14px;"></i>
+          <span>Console</span>
+        </a>
+        <a href="report.html" class="btn btn-primary btn-sm" id="navReportBtn">
+          <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+          <span>Report Issue</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section class="portal-hero-unique" id="overview">
       <h1 class="portal-hero-title">
-        Floor Support for <span>Smart India Hackathon</span>
+        Rapid Floor Support for <span>Smart India Hackathon</span>
       </h1>
 
       <p class="portal-hero-desc">
-        Facing power socket trips, Wi-Fi issues, hardware component requirements, or awaiting mentor review? Request assistance from your table and floor volunteers will arrive right at your station.
+        Facing power socket trips, Wi-Fi connectivity issues, hardware component requirements, or awaiting mentor review? Request immediate assistance from your table and floor volunteers will arrive right at your station.
       </p>
 
       <div class="portal-action-dock">
@@ -47,7 +77,7 @@
         </a>
       </div>
 
-      <!-- Floating Minimal Connectivity Strip (No Live Metric Boxes) -->
+      <!-- Floating Minimal Connectivity Strip -->
       <div class="portal-quick-strip">
         <div class="quick-strip-item">
           <i data-lucide="wifi" style="width: 16px; height: 16px; color: var(--primary-green);"></i>
@@ -63,58 +93,278 @@
       </div>
     </section>
 
-    <!-- Unique 3-Track Open Architectural Flow (Replaces boxy action cards) -->
-    <section class="portal-tracks-flow">
-      <div class="track-flow-item">
-        <div class="track-flow-num">TRACK 01</div>
-        <h3 class="track-flow-title">Rapid Table-Side Dispatch</h3>
-        <p class="track-flow-desc">
-          Volunteers are routed directly to your assigned table across Hall A, Hall B, Hall C, and ground labs with real-time status tracking.
+    <!-- 3. Core Floor Services Section -->
+    <section class="website-section" id="services">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Arena Support Suite</span>
+        <h2 class="section-heading-title">How We Help Your Team</h2>
+        <p class="section-heading-desc">
+          Floor volunteers and domain mentors patrol the arena around the clock to keep your development uninterrupted.
         </p>
-        <a href="report.html" class="track-flow-action">
-          Submit Table Request &rarr;
-        </a>
       </div>
 
-      <div class="track-flow-item">
-        <div class="track-flow-num">TRACK 02</div>
-        <h3 class="track-flow-title">Hardware Lab 104 Checkouts</h3>
-        <p class="track-flow-desc">
-          Development boards, sensors, jumper kits, multimeters, and soldering stations available 24/7 with Team ID.
-        </p>
-        <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 500;">
-          Ground Floor Atrium Corridor
-        </span>
-      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap">
+              <i data-lucide="zap" style="width: 22px; height: 22px;"></i>
+            </div>
+            <h3 class="service-card-title" style="margin-top: 14px;">Power &amp; Electrical</h3>
+            <p class="service-card-desc">
+              Tripped table sockets, blown circuit breakers, multi-plug spike strips, and high-load adapters resolved in minutes.
+            </p>
+          </div>
+          <a href="report.html" class="service-card-link">Request Power Support &rarr;</a>
+        </div>
 
-      <div class="track-flow-item">
-        <div class="track-flow-num">TRACK 03</div>
-        <h3 class="track-flow-title">Evaluations &amp; Mentorship</h3>
-        <p class="track-flow-desc">
-          Designated technical mentors and jury liaisons assist with architecture blockers, hardware debugging, and evaluation timing.
-        </p>
-        <a href="admin.html" class="track-flow-action">
-          Staff Command Center &rarr;
-        </a>
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap">
+              <i data-lucide="wifi" style="width: 22px; height: 22px;"></i>
+            </div>
+            <h3 class="service-card-title" style="margin-top: 14px;">Wi-Fi &amp; High-Speed LAN</h3>
+            <p class="service-card-desc">
+              5GHz arena network drops, captive portal logins, high-bandwidth ethernet patch cords, and proxy assistance.
+            </p>
+          </div>
+          <a href="report.html" class="service-card-link">Request Network Help &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap">
+              <i data-lucide="cpu" style="width: 22px; height: 22px;"></i>
+            </div>
+            <h3 class="service-card-title" style="margin-top: 14px;">Hardware Lab 104</h3>
+            <p class="service-card-desc">
+              Microcontrollers, Arduino/ESP32, sensor kits, multimeters, soldering irons, and component checkout ready 24/7.
+            </p>
+          </div>
+          <a href="report.html" class="service-card-link">Checkout Components &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon-wrap">
+              <i data-lucide="users" style="width: 22px; height: 22px;"></i>
+            </div>
+            <h3 class="service-card-title" style="margin-top: 14px;">Mentorship &amp; Jury</h3>
+            <p class="service-card-desc">
+              Architecture roadblock consultation, domain expert evaluation rounds, and jury review coordination.
+            </p>
+          </div>
+          <a href="report.html" class="service-card-link">Request Mentor Review &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <!-- Attribution Footer -->
-    <footer class="app-footer" style="padding-top: 48px; border-top: 1.5px solid var(--border-color);">
-      <p style="font-size: 0.88rem; color: var(--text-secondary);">
-        Venture Development Centre
-      </p>
-      <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">
-        Smart India Hackathon 2026 &bull; GITAM University Bengaluru
-      </p>
-    </footer>
+    <!-- 4. Facilities & Arena Hall Guide -->
+    <section class="website-section" id="facilities">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Campus Navigation</span>
+        <h2 class="section-heading-title">Arena Facilities &amp; Zones</h2>
+        <p class="section-heading-desc">
+          Essential points of interest across the GITAM Bengaluru Hackathon campus.
+        </p>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <div class="facility-tag">Central Hub</div>
+          <h3 class="facility-title">Ground Floor Atrium</h3>
+          <p class="facility-desc">
+            Staffed 24/7 by lead organizers. Host to central triage, first aid supplies, hydration stations, and emergency logistics.
+          </p>
+          <div class="facility-meta">
+            <i data-lucide="clock" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
+            24/7 Floor Presence
+          </div>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-tag">Hardware Checkouts</div>
+          <h3 class="facility-title">Hardware Lab 104 &amp; 105</h3>
+          <p class="facility-desc">
+            Specialized electronics lab equipped with soldering benches, regulated power supplies, oscilloscopes, and jumper kit checkouts.
+          </p>
+          <div class="facility-meta">
+            <i data-lucide="tag" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
+            Requires Team ID Card
+          </div>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-tag">Competition Floors</div>
+          <h3 class="facility-title">Arena Halls A, B &amp; C</h3>
+          <p class="facility-desc">
+            52 hackathon tables with dedicated dual power strips and 5GHz enterprise Wi-Fi coverage. Floor volunteers stationed in every aisle.
+          </p>
+          <div class="facility-meta">
+            <i data-lucide="map-pin" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
+            Tables 1 to 52
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Live Hackathon Milestones & Timeline -->
+    <section class="website-section" id="schedule">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Event Milestones</span>
+        <h2 class="section-heading-title">Live Hackathon Timeline</h2>
+        <p class="section-heading-desc">
+          Keep track of checkpoint reviews, mentoring sessions, and code freeze deadlines.
+        </p>
+      </div>
+
+      <div class="timeline-card">
+        <div class="active-milestone-banner">
+          <div>
+            <span style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-green); display: block; margin-bottom: 2px;">
+              Current Phase
+            </span>
+            <strong id="currentMilestoneTitle" style="font-size: 1.15rem; color: var(--text-main);">
+              Live Hackathon Operational
+            </strong>
+            <p id="currentMilestoneDesc" style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px;">
+              Development underway across all arena halls. Organizers and mentors active on the floor.
+            </p>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: block;">
+              Code Freeze In
+            </span>
+            <span id="freezeCountdown" style="font-family: var(--font-mono); font-size: 1.25rem; font-weight: 800; color: var(--primary-green);">
+              Operational
+            </span>
+          </div>
+        </div>
+
+        <div id="milestonesList" class="milestones-list-wrap">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Frequently Asked Questions (FAQ) -->
+    <section class="website-section" id="faq">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Help &amp; Answers</span>
+        <h2 class="section-heading-title">Frequently Asked Questions</h2>
+        <p class="section-heading-desc">
+          Quick answers to common questions about on-ground floor assistance.
+        </p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>How fast do volunteers arrive after we submit a request?</span>
+            <i data-lucide="chevron-down" class="faq-chevron" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Our floor response team maintains an average dispatch speed of under 2 minutes. When you submit a ticket with your table number, volunteers patrolling your hall aisle receive real-time audio and push alerts on their mobile console.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How can we borrow hardware sensors or dev boards?</span>
+            <i data-lucide="chevron-down" class="faq-chevron" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Visit Hardware Lab 104 in the Ground Floor Atrium corridor. Present your team ID card to checkout microcontrollers (ESP32, Arduino, Raspberry Pi), sensor packs, multimeters, and jumper wires. Soldering benches and test equipment are also available on-site.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>What should we do if our power socket trips or sparks?</span>
+            <i data-lucide="chevron-down" class="faq-chevron" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Safety first: immediately unplug heavy devices and do not touch damaged cables. Submit a request under the "Power &amp; Sockets" category or notify the nearest floor volunteer immediately. Our electrical engineering team will reset the breaker or replace the spike strip.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Can we request mentor feedback before the official judging rounds?</span>
+            <i data-lucide="chevron-down" class="faq-chevron" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Yes! Technical mentors and domain evaluators are available to review system architecture, resolve blocking bugs, and provide feedback on your problem statement alignment. Submit a request under "Mentor Assistance" to be queued.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Where is the medical desk and emergency hydration center?</span>
+            <i data-lucide="chevron-down" class="faq-chevron" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="faq-answer">
+            The central medical desk and first aid station is located in the Ground Floor Atrium beside the main registration counter, operating 24/7. Water dispensers and refreshment stations are positioned at the entrance of each hall.
+          </div>
+        </div>
+      </div>
+    </section>
 
   </div>
+
+  <!-- 7. Comprehensive Proper Website Footer -->
+  <footer class="site-footer-proper">
+    <div class="footer-inner-shell">
+      <div class="footer-columns-grid">
+        <div class="footer-brand-column">
+          <h4>SIH Support Desk &bull; Smart India Hackathon 2026</h4>
+          <p>
+            Official floor issue-resolution system designed for 36-hour non-stop hackathon operations. Rapid dispatch, hardware laboratory checkouts, and mentor evaluation coordination.
+          </p>
+          <div style="font-size: 0.82rem; color: var(--primary-green); font-weight: 700;">
+            Venture Development Centre
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
+            GITAM Deemed to be University, Bengaluru Campus
+          </div>
+        </div>
+
+        <div class="footer-nav-column">
+          <h5>Quick Navigation</h5>
+          <ul class="footer-links-list">
+            <li class="footer-link-item"><a href="report.html">Report Table Issue</a></li>
+            <li class="footer-link-item"><a href="#services">Floor Services</a></li>
+            <li class="footer-link-item"><a href="#facilities">Campus Facilities</a></li>
+            <li class="footer-link-item"><a href="#schedule">Event Timeline</a></li>
+            <li class="footer-link-item"><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-column">
+          <h5>Staff &amp; Venue</h5>
+          <ul class="footer-links-list">
+            <li class="footer-link-item"><a href="admin.html">Volunteer &amp; Mentor Console</a></li>
+            <li class="footer-link-item"><a href="/docs" target="_blank">FastAPI Interactive Docs</a></li>
+            <li class="footer-link-item"><span style="color: var(--text-secondary); font-size: 0.88rem;">Nagadenahalli, Doddaballapur Rd</span></li>
+            <li class="footer-link-item"><span style="color: var(--text-secondary); font-size: 0.88rem;">Bengaluru, Karnataka 561203</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>
+          &copy; 2026 <strong>Venture Development Centre</strong>, GITAM University Bengaluru. All Rights Reserved.
+        </div>
+        <div>
+          Smart India Hackathon 2026 &bull; Real-time Floor Support
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="js/config.js"></script>
   <script src="js/ui-fx.js"></script>
   <script>
-    // Initialize icons
+    // Initialize Lucide icons
     if (window.lucide) window.lucide.createIcons();
 
     // Wi-Fi Copy Listener
@@ -122,6 +372,16 @@
       window.ui.copyText('[Arena Wi-Fi Password]', 'Wi-Fi Password placeholder copied!');
     };
     document.getElementById('copyWifiBtn')?.addEventListener('click', copyWifiAction);
+
+    // Interactive FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
 
     // Live Hackathon Milestones & Timeline
     (function initTimeline() {
