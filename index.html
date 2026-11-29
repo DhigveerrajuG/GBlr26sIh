@@ -66,7 +66,7 @@
         </div>
         <span id="announcementMeta" style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);"></span>
       </div>
-    </div>
+    </section>
 
     <!-- 2. Hero Section -->
     <section class="portal-hero-unique" id="overview">
@@ -487,13 +487,9 @@
       });
     });
 
-    // Live Hackathon Milestones & Timeline
+    // Live Milestones & Schedule
     (function initTimeline() {
-      // Event schedule milestones (Leave blank template for organizers to add real milestones)
-      const milestones = [
-        // Example format:
-        // { time: '09:00 AM (Day 1)', title: 'Kickoff & Problem Selection', desc: 'Team table allotment & challenge kickoff', status: 'completed' },
-      ];
+      const milestones = [];
 
       const listEl = document.getElementById('milestonesList');
       const activeTitleEl = document.getElementById('currentMilestoneTitle');
