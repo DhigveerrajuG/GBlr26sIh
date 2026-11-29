@@ -8,7 +8,7 @@ window.SIH_CONFIG = {
   POLL_INTERVAL_MS: 10000,
 
   VENUES: [
-    'To Be Announced (TBA)',
+    'N/A',
     'Main Arena Floor',
     'Hardware & IoT Lab Zone',
     'Mentor & Evaluation Area',

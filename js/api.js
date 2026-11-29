@@ -226,7 +226,7 @@ class LocalStorageDataStore {
         leader_name: body.leaderName || '',
         category: body.category || 'General Query',
         issue: body.issue || '',
-        venue: body.venue || 'To Be Announced (TBA)',
+        venue: body.venue || 'N/A',
         status: 'Pending',
         priority: 'Normal',
         remarks: '',
