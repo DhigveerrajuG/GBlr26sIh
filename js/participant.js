@@ -102,15 +102,13 @@ class ParticipantPortal {
       }
     }
 
-    // 2. Keyword detection for halls & labs
+    // 2. Keyword detection for zones
     const venueKeywords = [
-      { keys: ['hall a'], match: 'Main Arena — Hall A' },
-      { keys: ['hall b'], match: 'Main Arena — Hall B' },
-      { keys: ['hall c'], match: 'Main Arena — Hall C' },
-      { keys: ['104'], match: 'Hardware Lab 104' },
-      { keys: ['105', '1st floor'], match: 'Hardware Lab 105' },
-      { keys: ['stage'], match: 'Main Stage' },
-      { keys: ['workshop'], match: 'Workshop Area' }
+      { keys: ['arena', 'floor', 'hall'], match: 'Main Arena Floor' },
+      { keys: ['hardware', 'iot', 'lab'], match: 'Hardware & IoT Lab Zone' },
+      { keys: ['mentor', 'eval'], match: 'Mentor & Evaluation Area' },
+      { keys: ['stage', 'present'], match: 'Stage / Presentation Zone' },
+      { keys: ['n/a'], match: 'N/A' }
     ];
 
     for (const item of venueKeywords) {

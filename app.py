@@ -614,9 +614,8 @@ def get_heatmap(db: Session = Depends(get_db)):
     """Problem density heatmap across physical arena venues & critical cluster detection."""
     tickets = db.query(TicketModel).all()
     all_venues = [
-        "Main Arena — Hall A", "Main Arena — Hall B", "Main Arena — Hall C",
-        "Hardware Lab 104 (Ground Floor)", "Software Lab 105",
-        "Workshop Center", "Main Stage & Pitching Arena"
+        "Main Arena Floor", "Hardware & IoT Lab Zone",
+        "Mentor & Evaluation Area", "Stage / Presentation Zone", "N/A"
     ]
 
     venues_data: Dict[str, Dict[str, int]] = {
