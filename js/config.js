@@ -30,7 +30,7 @@ window.SIH_CONFIG = {
   // Format: "table_number": { teamName: "Team Name", leaderName: "Leader Name", venue: "Venue Name" }
   KNOWN_TEAMS: {
     // Add your teams here later:
-    // "1": { teamName: "Team Name", leaderName: "Leader Name", venue: "Main Arena — Hall A" },
+    // "1": { teamName: "Team Name", leaderName: "Leader Name", venue: "Main Arena Floor" },
   },
 
   STORAGE_KEYS: {
